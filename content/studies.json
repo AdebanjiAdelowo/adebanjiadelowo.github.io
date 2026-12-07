@@ -31,7 +31,7 @@
     "category": "Scientific ML · Graph neural networks",
     "group": "learning",
     "purpose": "Does deeper message passing help a graph model predict vortex shedding over long horizons?",
-    "summary": "Across nine reduced-budget models, deeper processors improved one-step accuracy, but none of 63 assessed rollouts kept the shedding going past step 100.",
+    "summary": "Deeper processors improved one-step accuracy but no rollout kept the shedding past step 100; ten times more training cut late-rollout error from 1.46 to 0.26 on every test trajectory, though shedding still varied strongly between seeds.",
     "image": "images/physicsnemo-meshgraphnet-vortex/local_lh_onestep_vs_rollout.png",
     "image_alt": "One-step prediction error compared with long-horizon rollout error for MeshGraphNet models of different processor depth",
     "image_caption": "One-step accuracy against long-horizon rollout"

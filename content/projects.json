@@ -5,7 +5,7 @@
     "category": "Inverse problems · Imaging",
     "group": "inverse",
     "contribution": "I built a synthetic sparse-view pipeline and compared calibrated time reversal, a U-Net refinement, exact-model Tikhonov inversion and an unrolled network, then tested sound-speed mismatch and training-prior shift, and designed and ran two preregistered experiments on the failure that the shift exposed: a training intervention and a factorial diagnostic of the trained networks.",
-    "result": "An unrolled network trained on four phantom families is 11 to 18 dB ahead of noise-matched Tikhonov on its sharp-edged training families, but behind it on unseen thin structures with 64 sensors. Two preregistered experiments followed: an intervention repaired one gap in the learned prior, and a factorial diagnostic found structural thinness the best-supported remaining factor, with curvature not supported as a cause and the role of edge profile unresolved. All data are synthetic.",
+    "result": "An unrolled network trained on four phantom families is 11 to 18 dB ahead of noise-matched Tikhonov on its sharp-edged training families, but behind it on unseen thin structures with 64 sensors. Preregistered follow-ups found structural thinness the best-supported remaining factor, and a diffusion prior gained the most in distribution (20 dB over Tikhonov) but lost the most under shift, with a posterior spread that underestimated its error 2 to 7 times. All data are synthetic.",
     "image": "images/photoacoustic/thin_structure_width_response.png",
     "code": "https://github.com/AdebanjiAdelowo/photoacoustic-reconstruction",
     "purpose": "I wanted to understand when a learned reconstruction works better than a classical method—and what happens when the images change.",

@@ -25,13 +25,23 @@
         </div>
 
         <div class="research-facet">
+          <h2 class="facet-label">Follow-up: a faster exact ROM</h2>
+          <p>Because the Burgers nonlinearity is quadratic, the POD-Galerkin right-hand side can be written exactly as a precomputed third-order tensor built from the solver's own spectral operator. This tensorial ROM reproduces the original reduced model to 4 &times; 10⁻¹⁴ and, at rank 8 on the 40 test cases (time-aligned protocol), runs 2.38&times; faster than the full solver at the same 0.047% mean error, where the original ROM was 0.44&times;. A DEIM model built on the exact spectral operator was stable on all 80 validation and test cases, which shows that the DEIM/local-FD failures came from the local finite differences, not from the interpolation. No DEIM variant beat the tensorial model, since for a quadratic term sampling costs at least as much as the exact tensor.</p>
+          <div class="stat-row">
+            <div class="stat"><span class="stat-value">2.38&times;</span><span class="stat-label">Tensorial ROM Speed-Up vs. Full Solver, Same Error (r = 8)</span></div>
+            <div class="stat"><span class="stat-value">4.3&ndash;4.6&times;</span><span class="stat-label">Faster Than an Equally Accurate Full Solver (r = 32)</span></div>
+          </div>
+          <p>Two further studies checked the reference itself and the time integration. Against an exact Cole&ndash;Hopf solution, the Nx = 128 solver used as the reference has up to 4.4% error on steep fronts; once the full model is resolved, the tensorial ROM keeps its accuracy (4.4 &times; 10⁻¹¹ at rank 32, Nx = 2048) and is 4.3&ndash;4.6&times; faster than a full solver of equal mean and worst-case accuracy, although on most smoother individual cases the full solver remains more accurate. Error-controlled integrators, frozen on validation data, met their time-error target on every held-out case; the best choice depends on rank and target, and once the time error is below the POD error the basis sets the accuracy.</p>
+        </div>
+
+        <div class="research-facet">
           <h2 class="facet-label">Backend reproducibility (Tesla T4)</h2>
           <p>The original MLP and FNO configurations were retrained on a Tesla T4 from the same hash-verified datasets as the Apple MPS results. Across the 24 neural-network metrics with an MPS counterpart, the largest relative CUDA-versus-MPS difference is 1.2 × 10⁻⁶, and the three-seed FNO results reproduce (2.93% ± 0.10% in distribution, 23.4% ± 0.5% on the unseen family). This gave me more confidence that the FNO's difficulty with the new initial-condition family was not caused by switching hardware backends. Timing was compared only within the same Colab runtime: the T4 trained the FNO in 20.6 s against 44.7 s on that runtime's CPU, and the small MLP showed no inference benefit from CUDA. These are single runs, not a general CUDA speed-up, and no comparison with the Apple results is made.</p>
         </div>
 
         <div class="research-facet">
           <h2 class="facet-label">Limitations</h2>
-          <p>One 1D problem at one training distribution. The plain ROM is slower than the full solver; the DEIM/local-FD variant is unreliable on steep, low-viscosity cases and its speed-up at Nx = 128 depends on the software environment. The FNO results are specific to this network, 200 training trajectories and one initial-condition family.</p>
+          <p>One 1D problem at one training distribution. The original ROM implementation is slower than the full solver (the tensorial form fixes this); the DEIM/local-FD variant is unreliable on steep, low-viscosity cases and its speed-up at Nx = 128 depends on the software environment. The FNO results are specific to this network, 200 training trajectories and one initial-condition family.</p>
         </div>
 
         <figure class="result-figure">

@@ -206,5 +206,9 @@
   "images/spectral-ct/sensitivity.png": [
     1500,
     900
+  ],
+  "images/photoacoustic/diffusion_prior_examples.png": [
+    1320,
+    825
   ]
 }

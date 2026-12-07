@@ -86,6 +86,23 @@
         </figure>
 
         <div class="research-facet">
+          <h2 class="facet-label">Preregistered diffusion-prior study</h2>
+          <p>A diffusion model is a more expressive learned prior than the unrolled network. I trained unconditional diffusion models on blob phantoms and on the four mixed families, and reconstructed with diffusion posterior sampling through the same forward matrix, asking whether such a prior keeps its advantage under the same structural shifts and whether the spread of its posterior samples shows where it fails. The design, test sets and decision rules were committed before any test measurement; training and sampling took about 28 T4 GPU hours.</p>
+          <div class="stat-row">
+            <div class="stat"><span class="stat-value">+20 dB</span><span class="stat-label">Ahead of Tikhonov on the Blob Test Set, 14 dB SNR</span></div>
+            <div class="stat"><span class="stat-value">&minus;4.4 to &minus;5.8 dB</span><span class="stat-label">Behind Tikhonov on Unseen Sharp Shapes and Vessels, 64 Sensors</span></div>
+            <div class="stat"><span class="stat-value">2&ndash;7&times;</span><span class="stat-label">Error Underestimated by the Posterior Spread on Unseen Families</span></div>
+          </div>
+          <p><strong>The largest gain in distribution, the largest loss under shift.</strong> On blobs the diffusion prior is 9 to 10 dB ahead of the unrolled network. On sharp-edged shapes and vessels it falls behind Tikhonov with 64 sensors and loses 11 to 21 dB more than the unrolled network. Trained on four families, it is still behind Tikhonov on unseen vessels and on the thinnest lines with 64 sensors, like the unrolled network; with 16 sensors it is ahead of Tikhonov in 42 of the 48 thin-structure cells and behind in none.</p>
+          <p><strong>The posterior spread flags where, not how much.</strong> The spread correlates with the error in every test set and ranks images by their error, but on unseen families it underestimates the error by a factor of 2 to 7, and for the mixed prior on vessels its 90% interval covers only 62 to 72% of pixels, meeting the preregistered criterion for overconfidence. Qualifications: 10,000 training steps with the loss still falling, one sampler, four posterior samples and three networks per prior.</p>
+        </div>
+
+        <figure class="result-figure">
+          <img src="./images/photoacoustic/diffusion_prior_examples.png" alt="Ground truth, Tikhonov reconstruction, diffusion posterior mean, absolute error and posterior standard deviation for a blob, an unseen disc and an unseen vessel with 64 sensors at 14 dB SNR; the diffusion prior is accurate on the blob but blurs the edges of the disc and the vessel, where its error exceeds its posterior spread" loading="lazy"/>
+          <figcaption>Blob-trained diffusion prior, 64 sensors, 14 dB SNR: accurate on a blob, but on an unseen disc and vessel it rounds the edges, and its posterior spread stays well below its error.</figcaption>
+        </figure>
+
+        <div class="research-facet">
           <h2 class="facet-label">Limitations</h2>
           <p>Everything is synthetic: a simulated forward model and synthetic phantoms on a 64 &times; 64 grid, two sensor counts, one simulator, i.i.d. Gaussian noise, and one mismatch type (sound speed). Nothing was validated on measured data. Tikhonov inverts the operator that generated the data, and its weight uses the known test noise level. Each point of the two earlier controlled sweeps is 20 images per sensor count.</p>
           <p>In the thin-structure diagnostic, width and edge profile cannot be perfectly separated near one pixel on this grid. The primary thinness contrast compares a narrow Gaussian ridge with a flat-topped bar, which differ in slope and shape as well as in width, so it retains residual confounding. In the region where the two parameters are cleanly separable, the width effect is smaller, about 3.1 dB. The edge-profile positive control was not reproduced with 64 sensors. On the 41-image subset excluding very short lines, the preregistered classification changes because the geometry criterion becomes negligible, which shows that the summary classification is sensitive to this subset choice; the primary verdicts on thinness (H1), the edge-profile control (H2) and sharp thin bars (H4) remain unchanged. Thinness has therefore not been established as the sole cause, and no follow-up training intervention was performed. The results characterise this setup, not photoacoustic reconstruction in general.</p>
