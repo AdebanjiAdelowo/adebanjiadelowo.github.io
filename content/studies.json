@@ -43,7 +43,7 @@
     "category": "Scientific ML · Physics-informed networks",
     "group": "learning",
     "purpose": "How accurate is a physics-informed network for cavity flow when it is measured against a verified reference solution?",
-    "summary": "Against a finite-difference reference checked on published values, the tested loss and training recipe reached 38% velocity error at Re = 10, and one run collapsed to a constant field that satisfies the flow equations but ignores the moving lid.",
+    "summary": "Against a finite-difference reference checked on published values, the example's loss and training recipe reached 35% median velocity error at Re = 10 and did not recover the cavity flow at Re = 100 or 400, where a simple lid-layer field scores a lower loss than the trained networks.",
     "image": "images/physicsnemo-ldc-pinns/official_fields.png",
     "image_alt": "Reference speed, PINN-predicted speed and velocity error magnitude in the lid-driven cavity at Reynolds number 10",
     "image_caption": "Reference speed, predicted speed and error at Re = 10"
