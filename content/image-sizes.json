@@ -154,5 +154,61 @@
   "images/navier-stokes-2d/generalization_distributions_r32.jpg": [
     1100,
     381
+  ],
+  "images/inpainting/fig_comparison_blocks64.png": [
+    1430,
+    1222
+  ],
+  "images/inpainting/fig_psnr_vs_hole_size.png": [
+    1950,
+    523
+  ],
+  "images/mrxi/fig1_spectra.png": [
+    1430,
+    442
+  ],
+  "images/mrxi/fig3_recon_budget.png": [
+    1300,
+    442
+  ],
+  "images/mrxi/fig5_environment.png": [
+    1820,
+    455
+  ],
+  "images/physicsnemo-fno-darcy/local_error_vs_modes.png": [
+    1600,
+    661
+  ],
+  "images/physicsnemo-ldc-pinns/official_fields.png": [
+    1600,
+    515
+  ],
+  "images/physicsnemo-meshgraphnet-vortex/local_lh_onestep_vs_rollout.png": [
+    1600,
+    394
+  ],
+  "images/physicsnemo-pino-darcy/cuda_replication.png": [
+    1600,
+    611
+  ],
+  "images/sbinn/fig1_parameter_trajectories_extension.png": [
+    1600,
+    1134
+  ],
+  "images/sbinn/fig7_profile_C2.png": [
+    1264,
+    745
+  ],
+  "images/spectral-ct/maps_TE1.png": [
+    1350,
+    1350
+  ],
+  "images/spectral-ct/primary_error.png": [
+    1650,
+    900
+  ],
+  "images/spectral-ct/sensitivity.png": [
+    1500,
+    900
   ]
 }

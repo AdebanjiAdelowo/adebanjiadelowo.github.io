@@ -267,4 +267,5 @@ button { font: inherit; }
 .audience-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); gap: 1rem; }
 .audience-card { border: 1px solid var(--border); border-radius: 9px; background: var(--soft); padding: 1.1rem 1.25rem; }
 .audience-card h3 { margin-top: 0; }
+.audience-card-wide { grid-column: 1 / -1; }
 .audience-card .section-link { display: inline-block; margin: .25rem .7rem .25rem 0; }

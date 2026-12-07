@@ -1,0 +1,48 @@
+<p class="method-tags"><span class="tag">Photon-counting CT</span><span class="tag">Penalised likelihood</span><span class="tag">Material decomposition</span><span class="tag">Pre-registered analysis</span></p>
+        <div class="research-facet">
+          <h2 class="facet-label">Problem</h2>
+          <p>A photon-counting CT detector sorts X-ray photons into energy bins, which makes it possible to estimate how much of each material, such as iodine contrast or calcium, sits in every pixel. There are two ways to do this: reconstruct an image for each energy bin and then separate the materials pixel by pixel (sequential), or estimate the material maps directly from the photon counts (one-step). I wanted to know which is more accurate, and how much each depends on knowing the scanner’s spectrum exactly.</p>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Approach</h2>
+          <p>Each pixel is modelled as a mix of water, iodine and calcium, with attenuation taken from NIST XCOM. Photon counts follow a polychromatic Poisson model with a 120 kVp spectrum, four energy bins and a Gaussian detector response. The one-step method minimises the Poisson negative log-likelihood with a smoothed total-variation penalty and non-negativity, solved with L-BFGS-B. The sequential methods reconstruct each bin with filtered back-projection or penalised weighted least squares and then decompose with a matrix calibrated on a separate phantom.</p>
+          <p>To avoid an “inverse crime”, data are simulated on a 128 × 128 grid and reconstructed on 64 × 64. Whole phantom geometries are held out: one calibrates the sequential method, two tune the penalty strength, and two different geometries are used only for testing, each with 20 noise realisations at three count levels. I report 95% bootstrap intervals, paired across methods.</p>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Verification</h2>
+          <p>The analysis plan, endpoints and comparisons were committed to the repository before tuning and testing, with one documented deviation made before any test run. The 12 automated tests check the attenuation data, the projector, the likelihood and its gradient. Of 120 test scans, 21 reached the 1,000-iteration limit of the optimiser; re-running four of them with 4,000 iterations changed the estimates by at most 0.008 mg/mL.</p>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Key finding</h2>
+          <p>With an exact spectral model, one-step decomposition gave lower concentration error than both pre-specified sequential comparators for calcium at all three count levels and for iodine at low and high counts; at the middle count level the iodine difference was not detectable. At high counts most of the gain is the removal of calcium bias caused by beam hardening; at low counts it comes from lower variance, partly paid for with more iodine bias. One-step also leaked far less calcium into water and iodine regions at low counts.</p>
+          <p>The advantage depends on the detector model. A 2 keV shift in the energy thresholds raised one-step calcium error at high counts to 59.0 mg/mL, against 18.1 mg/mL for the uncalibrated sequential method and 5.75 mg/mL once the sequential method was recalibrated. One-step was also several hundred times slower and did not improve contrast recovery in the smallest inserts.</p>
+          <div class="stat-row">
+            <div class="stat"><span class="stat-value">5.20 &rarr; 1.29</span><span class="stat-label">High-Count Calcium RMSE, mg/mL</span></div>
+            <div class="stat"><span class="stat-value">2 keV</span><span class="stat-label">Threshold Error That Reverses the Advantage</span></div>
+          </div>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Limitations</h2>
+          <p>This is a 2D parallel-beam simulation with a simplified source and detector (no charge sharing, K-escape or pile-up), so it does not describe a specific scanner. Only two held-out geometries were tested, so the intervals reflect noise, not variation across phantom designs. Inserts are contrast dissolved in water, and a learned prior was not implemented.</p>
+        </div>
+
+        <figure class="result-figure">
+          <img src="./images/spectral-ct/primary_error.png" alt="Insert concentration error for iodine and calcium at three count levels for the sequential and one-step methods, with 95 percent intervals" loading="lazy"/>
+          <figcaption>Concentration error in the held-out inserts for each method and count level, with 95% intervals over noise realisations.</figcaption>
+        </figure>
+
+        <figure class="result-figure">
+          <img src="./images/spectral-ct/sensitivity.png" alt="Calcium and iodine error under tube-voltage, detector-resolution and threshold errors for nominal sequential, recalibrated sequential and one-step decomposition" loading="lazy"/>
+          <figcaption>Sensitivity to spectral-model errors: small detector-response errors reverse the one-step advantage, while recalibration protects the sequential method.</figcaption>
+        </figure>
+
+        <figure class="result-figure">
+          <img src="./images/spectral-ct/maps_TE1.png" alt="Iodine and calcium maps of a held-out phantom from three sequential methods and the one-step method at low and high photon counts" loading="lazy"/>
+          <figcaption>Material maps of a held-out phantom at low (top) and high (bottom) photon counts.</figcaption>
+        </figure>
+
+        <p class="project-links"><a href="https://github.com/AdebanjiAdelowo/spectral-ct-decomposition" target="_blank" rel="noopener noreferrer">Code &rarr;</a></p>

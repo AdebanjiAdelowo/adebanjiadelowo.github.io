@@ -3,7 +3,7 @@
     "slug": "photoacoustic",
     "title": "Sparse-view photoacoustic reconstruction",
     "category": "Inverse problems · Imaging",
-    "group": "learning",
+    "group": "inverse",
     "contribution": "I built a synthetic sparse-view pipeline and compared calibrated time reversal, a U-Net refinement, exact-model Tikhonov inversion and an unrolled network, then tested sound-speed mismatch and training-prior shift, and designed and ran two preregistered experiments on the failure that the shift exposed: a training intervention and a factorial diagnostic of the trained networks.",
     "result": "An unrolled network trained on four phantom families is 11 to 18 dB ahead of noise-matched Tikhonov on its sharp-edged training families, but behind it on unseen thin structures with 64 sensors. Two preregistered experiments followed: an intervention repaired one gap in the learned prior, and a factorial diagnostic found structural thinness the best-supported remaining factor, with curvature not supported as a cause and the role of edge profile unresolved. All data are synthetic.",
     "image": "images/photoacoustic/thin_structure_width_response.png",
@@ -13,7 +13,8 @@
     "image_alt": "PSNR advantage over Tikhonov against the core width of straight lines at five fixed edge widths, for the control and intervention networks with 16 and 64 sensors at 14 dB SNR; with 64 sensors the advantage is negative for narrow soft lines and rises with width, with 16 sensors it is positive everywhere",
     "image_caption": "Thin-structure diagnostic · 50 images per point",
     "badge": "Verified results",
-    "summary": "On synthetic images similar to its training data, the learned model did very well. It struggled with thin structures it had never seen, so I ran two preregistered experiments to investigate the gap."
+    "summary": "On synthetic images similar to its training data, the learned model did very well. It struggled with thin structures it had never seen, so I ran two preregistered experiments to investigate the gap.",
+    "featured": true
   },
   {
     "slug": "navier-stokes",
@@ -29,7 +30,8 @@
     "image_alt": "Full-order versus rank-32 reduced-order vorticity fields on a training trajectory at four times, with the reduced model matching the full-order flow",
     "image_caption": "Full-order vs rank-32 reduced vorticity on a training trajectory",
     "badge": "Verified results",
-    "summary": "Spectral flow solver verified to round-off and a reduced model that matches its training flows to below 10⁻⁶ error, but does not capture new flows: on 10 new initial conditions its median relative error is 0.98, close to 100%."
+    "summary": "Spectral flow solver verified to round-off and a reduced model that matches its training flows to below 10⁻⁶ error, but does not capture new flows: on 10 new initial conditions its median relative error is 0.98, close to 100%.",
+    "featured": true
   },
   {
     "slug": "burgers-rom",
@@ -45,7 +47,8 @@
     "image_alt": "Three in-distribution test cases comparing ground truth, POD-ROM, DEIM-ROM, MLP surrogate, and FNO solutions of the viscous Burgers' equation",
     "image_caption": "POD, DEIM, MLP and FNO against ground truth on test cases",
     "badge": "Verified results",
-    "summary": "I compared classical reduced models with neural surrogates for Burgers’ equation. On an unseen family of initial conditions, the POD reduced model kept its error at 1.7% while the FNO degraded to 22.6%; in distribution both did well (0.152% and 0.90%)."
+    "summary": "I compared classical reduced models with neural surrogates for Burgers’ equation. On an unseen family of initial conditions, the POD reduced model kept its error at 1.7% while the FNO degraded to 22.6%; in distribution both did well (0.152% and 0.90%).",
+    "featured": true
   },
   {
     "slug": "lorenz96",
@@ -61,7 +64,8 @@
     "image_alt": "Assimilation RMSE versus Gaspari-Cohn localisation radius, showing over an eleven-fold reduction relative to the unlocalized baseline at the best tested radius",
     "image_caption": "Analysis RMSE against localisation radius",
     "badge": "Verified results",
-    "summary": "I tested an Ensemble Kalman filter on Lorenz-96. With the selected localisation radius, the RMSE fell from 4.63 to 0.41 across 10 seeds; the unlocalised filter had diverged."
+    "summary": "I tested an Ensemble Kalman filter on Lorenz-96. With the selected localisation radius, the RMSE fell from 4.63 to 0.41 across 10 seeds; the unlocalised filter had diverged.",
+    "featured": true
   },
   {
     "slug": "mixing",
@@ -93,5 +97,69 @@
     "image_caption": "Velocity, pressure and vorticity at the finest 2D-1 mesh",
     "badge": "Verified results",
     "summary": "I checked the Taylor–Hood solver’s convergence rates and compared its steady cylinder-flow predictions with published values. The velocity errors followed the expected O(h³)/O(h²) rates."
+  },
+  {
+    "slug": "spectral-ct",
+    "title": "Spectral CT material decomposition",
+    "category": "Inverse problems · Medical imaging",
+    "group": "inverse",
+    "contribution": "I built a simulated photon-counting CT pipeline from NIST XCOM attenuation data, implemented sequential decomposition (reconstruct each energy bin, then decompose) and one-step penalised-likelihood decomposition, and compared them on held-out phantom geometries under an analysis plan fixed before testing.",
+    "result": "With an exact spectral model, one-step decomposition cut high-count calcium error from 5.20 to 1.29 mg/mL and lowered iodine error at low and high counts; a 2 keV detector-threshold error reverses the advantage (calcium 59.0 against 18.1 mg/mL for the uncalibrated sequential method). Simulation only.",
+    "image": "images/spectral-ct/maps_TE1.png",
+    "code": "https://github.com/AdebanjiAdelowo/spectral-ct-decomposition",
+    "purpose": "Should a photon-counting CT scanner separate materials before or after reconstruction—and what happens when its spectral model is slightly wrong?",
+    "status": "Completed simulation study · analysis plan fixed before testing",
+    "image_alt": "Iodine and calcium maps of a held-out phantom from three sequential methods and the one-step method at low and high photon counts; the one-step maps show the least streaking and background leakage",
+    "image_caption": "Iodine and calcium maps from four methods at two count levels",
+    "badge": "Verified results",
+    "featured": true,
+    "summary": "On held-out phantoms, estimating material maps directly from photon counts beat the reconstruct-then-decompose approach, until the detector model was off by 2 keV, when the advantage reversed."
+  },
+  {
+    "slug": "mrxi",
+    "title": "Magnetorelaxometry imaging: what coils and sensors can resolve",
+    "category": "Inverse problems · Imaging physics",
+    "group": "inverse",
+    "contribution": "I built a 3D forward model for multi-coil magnetorelaxometry imaging from published geometry and relaxation physics, measured identifiability through the singular-value spectrum, reconstructed held-out phantoms with noise-weighted non-negative Tikhonov regularisation, and extended the model to two particle environments with Cramér–Rao bounds and profile likelihoods.",
+    "result": "Coils add information faster than sensors: 4 to 64 coils raises the number of resolvable modes from 116 to 445 of 500, while 36 to 256 sensors adds only 44. At 1,024 measurements, 64 coils × 16 sensors gives a 14% median total-mass error against 33% for 8 × 128, with the signal scale set by a self-derived calibration. Simulation only.",
+    "image": "images/mrxi/fig3_recon_budget.png",
+    "code": "https://github.com/AdebanjiAdelowo/mrxi-identifiability",
+    "purpose": "How many excitation coils and sensors does a magnetic-nanoparticle imaging setup need—and can it tell how much iron is present separately from the particles’ environment?",
+    "status": "Completed simulation study · parameters cited or stated as assumptions",
+    "image_alt": "Median total-mass error and localisation error on 50 held-out phantoms against the measurement budget, for 4 to 64 excitation coils; more coils give lower error at the same budget",
+    "image_caption": "Reconstruction error against measurement budget, 50 held-out phantoms",
+    "badge": "Verified results",
+    "summary": "In simulation, adding excitation coils resolved far more spatial detail than adding sensors, and separating particle mass from particle environment needed the full time signal and known relaxation curves."
+  },
+  {
+    "slug": "image-inpainting",
+    "title": "Total-variation image inpainting",
+    "category": "Inverse problems · Convex optimisation",
+    "group": "inverse",
+    "contribution": "I implemented hard-constrained total-variation inpainting with the preconditioned Douglas–Rachford method of Bredies and Sun, audited my earlier notebooks against the published iteration, corrected the preconditioner so that the convergence theorem applies, and benchmarked the solver against harmonic and biharmonic inpainting on 95 cases with known ground truth.",
+    "result": "The solver’s optimum matches an interior-point solution to below 10⁻⁶ relative error. Converged TV matches harmonic inpainting on average (mean difference −0.00 dB, 95% interval −0.27 to +0.30 dB over 76 real-image cases) and is better on piecewise-constant images with thin damage (+4.0 dB).",
+    "image": "images/inpainting/fig_comparison_blocks64.png",
+    "code": "https://github.com/AdebanjiAdelowo/Image_inpainting",
+    "purpose": "When does an edge-preserving total-variation model fill missing image regions better than a simple smooth fill—and can the solver be shown to converge?",
+    "status": "Verified solver · 88 offline tests · 95-case benchmark",
+    "image_alt": "Five test images with a 64 by 64 pixel hole, filled by harmonic, biharmonic and total-variation inpainting, with the hole PSNR of each method",
+    "image_caption": "One 64 × 64 hole filled by harmonic, biharmonic and TV inpainting",
+    "badge": "Verified results",
+    "summary": "A verified convex solver showed that total variation is no better than a smooth fill on typical photographs; its advantage appears on sharp-edged images with thin scratches."
+  },
+  {
+    "slug": "sbinn",
+    "title": "Physics-informed learning of glucose–insulin dynamics",
+    "category": "Scientific ML · Parameter identifiability",
+    "group": "learning",
+    "contribution": "I wrote an independent PyTorch implementation of the systems-biology-informed neural network (SBINN) of Yazdani et al. (2020) for the ultradian glucose–insulin model, reproduced its inverse problem, added a standalone forward problem, and analysed convergence and identifiability with local sensitivities, perturbation studies and profile re-optimisation using an exact ODE solver.",
+    "result": "In one inverse run extended to a convergence criterion fixed in advance, the median parameter error fell from 4.4% to 0.7%, with 16 of 17 parameters within 2.8% of the truth. The remaining parameter, C₂, stayed 76% low; sensitivity and profile analyses show it is only weakly identifiable from glucose data. Synthetic, noise-free observations.",
+    "image": "images/sbinn/fig1_parameter_trajectories_extension.png",
+    "code": "https://github.com/AdebanjiAdelowo/sbinn-ultradian-endocrine",
+    "purpose": "Can a physics-informed network recover the physiological parameters of a glucose–insulin model from glucose measurements alone?",
+    "status": "Independent reproduction · convergence and identifiability analysis",
+    "image_alt": "Each of 17 inferred parameters divided by its true value over 800,000 training iterations; in the final extension 16 settle at one and C2 stays near 0.24",
+    "image_caption": "Inferred parameters relative to their true values during training",
+    "summary": "Extending one training run to convergence recovered 16 of 17 parameters to within 2.8%; the last is weakly identifiable from glucose data, which is a limit of the data rather than of the optimiser."
   }
 ]

@@ -35,7 +35,10 @@ so that older links keep working; the link check fails if they drift from
 
 Plain HTML, CSS, and JavaScript are served directly by GitHub Pages. Individual
 case studies live in `projects/`. Shared layout is in `templates/base.html`; editable
-page content and project summaries are in `content/`. After editing these sources,
+page content and project summaries are in `content/`. Case-study
+projects are listed in `content/projects.json`; `content/studies.json` adds cards for
+the PhysicsNeMo studies, which keep their own pages. The project themes and the
+home-page selection are set in `THEMES` and `FEATURED` in `scripts/build.py`. After editing these sources,
 regenerate and check the published HTML with Python (no external dependencies):
 
 ```bash

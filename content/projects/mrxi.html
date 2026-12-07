@@ -1,0 +1,48 @@
+<p class="method-tags"><span class="tag">Magnetorelaxometry</span><span class="tag">Identifiability</span><span class="tag">Regularised inversion</span><span class="tag">Cram&eacute;r&ndash;Rao bounds</span></p>
+        <div class="research-facet">
+          <h2 class="facet-label">Problem</h2>
+          <p>Magnetorelaxometry imaging locates magnetic nanoparticles by magnetising them with small coils, switching the field off and recording the decaying magnetic signal with sensitive sensors. I wanted to find out what such a setup can and cannot resolve: whether more excitation coils or more sensors give more information, how well held-out particle distributions can be reconstructed, and whether the amount of iron can be separated from the particles’ environment, such as bound versus free particles.</p>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Approach</h2>
+          <p>I built a 3D linear forward model on a 10 × 10 × 5 grid of 1.2 cm voxels (500 unknowns), with coil and sensor geometry following Schier et al. (2022) and relaxation physics following Wiekhorst et al. (2012). Coil fields are computed exactly for circular loops, and each sensor records the dipole field of the relaxing particles. Identifiability is measured by the effective rank: the number of singular directions whose signal rises above the noise for a given mass.</p>
+          <p>Reconstruction uses noise-weighted non-negative Tikhonov regularisation, with the weight chosen on 16 training phantoms and then frozen for 50 held-out phantoms. The data are generated with a finer quadrature than the reconstruction model to avoid an inverse crime. A two-environment extension models the full relaxation time series and uses Jacobian singular values, Cramér–Rao bounds and profile likelihoods.</p>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Verification</h2>
+          <p>Every parameter is either taken from a cited source or stated as an assumption, and the 19 automated tests check the field, dipole and relaxation models. I confirmed that the magnetisation stays in the linear regime (to better than 1%) for the strongest coil field, and the headline numbers are read directly from the committed result files.</p>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Key finding</h2>
+          <p>Coils add information much faster than sensors. Going from 4 to 64 coils raised the effective rank from 116 to 445 of 500 modes, while going from 36 to 256 sensors added only 44. At a fixed budget of 1,024 measurements, 64 coils with 16 sensors gave a 14% median total-mass error, against 33% for 8 coils with 128 sensors. Model error matters before noise does: the simple point-voxel model differs from the finer model by about twice the 1 pT noise, which leaves a floor of about 12% total-mass error however low the noise.</p>
+          <p>Mass and environment cannot be separated from signal amplitudes alone. They become separable only with the full time-resolved signal and exactly known relaxation curves, and a 5% error in the assumed particle size biases the environment estimate far beyond its Cramér–Rao spread.</p>
+          <div class="stat-row">
+            <div class="stat"><span class="stat-value">116 &rarr; 445</span><span class="stat-label">Resolvable Modes, 4 to 64 Coils</span></div>
+            <div class="stat"><span class="stat-value">14% vs 33%</span><span class="stat-label">Mass Error, More Coils vs More Sensors</span></div>
+          </div>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Limitations</h2>
+          <p>Everything is simulated; no hardware data are used. The relative design conclusions are the main result, because the absolute signal scale rests on my own calibration from a published detection limit. One of the three source papers was available only through its abstract, and only some reconstruction configurations were re-run to check reproducibility.</p>
+        </div>
+
+        <figure class="result-figure">
+          <img src="./images/mrxi/fig1_spectra.png" alt="Singular-value spectra of the forward operator for different numbers of excitation coils and sensors" loading="lazy"/>
+          <figcaption>Singular-value spectra for different coil and sensor counts: more coils lift more modes above the noise level.</figcaption>
+        </figure>
+
+        <figure class="result-figure">
+          <img src="./images/mrxi/fig3_recon_budget.png" alt="Median total-mass error and localisation error on 50 held-out phantoms against the measurement budget for 4 to 64 excitation coils" loading="lazy"/>
+          <figcaption>Reconstruction error on 50 held-out phantoms against the measurement budget (coils × sensors).</figcaption>
+        </figure>
+
+        <figure class="result-figure">
+          <img src="./images/mrxi/fig5_environment.png" alt="Separability of particle mass and environment fraction for six pairs of particle environments" loading="lazy"/>
+          <figcaption>How well mass and environment can be separated for six pairs of particle environments.</figcaption>
+        </figure>
+
+        <p class="project-links"><a href="https://github.com/AdebanjiAdelowo/mrxi-identifiability" target="_blank" rel="noopener noreferrer">Code &rarr;</a></p>

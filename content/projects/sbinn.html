@@ -1,0 +1,41 @@
+<p class="method-tags"><span class="tag">Physics-informed networks</span><span class="tag">Inverse problems</span><span class="tag">Identifiability</span><span class="tag">Systems biology</span></p>
+        <div class="research-facet">
+          <h2 class="facet-label">Problem</h2>
+          <p>The ultradian glucose–insulin model describes how blood glucose and insulin rise and fall after meals, using six states and around twenty physiological parameters. Yazdani et al. (2020) showed that a systems-biology-informed neural network (SBINN) can infer these parameters from glucose measurements alone. I wanted to reproduce that result independently and to separate two reasons a parameter can be wrong: an optimiser that has not finished, or data that cannot determine it.</p>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Approach</h2>
+          <p>I implemented the SBINN in PyTorch: a network represents the six states over 30 hours with three meals, and its loss combines the glucose observations with the residuals of the model equations, while the unknown parameters are trained alongside the network. I reproduced the paper’s inverse problem with 17 unknown parameters and added a standalone forward problem with all parameters known. For the analysis, I compared local sensitivities, perturbed individual parameters and re-optimised profiles of single parameters with an exact ODE solver.</p>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Verification</h2>
+          <p>Network solutions are checked against an exact ODE solver, and the automated tests run in continuous integration. The convergence criterion for extending training was fixed in advance, before the extended run was evaluated.</p>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Key finding</h2>
+          <p>Extending one inverse run from the published budget of 600,000 to 800,000 iterations, where the convergence criterion was met, reduced the median parameter error from 4.4% to 0.7%, with 16 of 17 parameters within 2.8% of the truth. The exception, C<sub>2</sub>, settled 76% below its true value. The identifiability analysis explains why: the glucose-uptake term it controls is saturated, and re-optimising the model with C<sub>2</sub> fixed anywhere from about a fifth of its true value up to about two-thirds of it changes the glucose fit by only about 0.16 mg, against glucose levels of about 11,000 mg. Glucose data therefore barely constrain it: a limit of the experimental design, not of the optimiser.</p>
+          <div class="stat-row">
+            <div class="stat"><span class="stat-value">4.4% &rarr; 0.7%</span><span class="stat-label">Median Parameter Error After Convergence</span></div>
+            <div class="stat"><span class="stat-value">16 / 17</span><span class="stat-label">Parameters Within 2.8% of the Truth</span></div>
+          </div>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Limitations</h2>
+          <p>All observations are synthetic and noise-free, and the network is also given the full state at the start and end of the time window. Only one run was extended to convergence; the other three remain unconverged at the published budget. The inverse protocol is a documented variant of the original rather than an exact reproduction, and a second weak direction in the insulin-uptake parameters was recovered in this run but its identifiability remains untested under noise.</p>
+        </div>
+
+        <figure class="result-figure">
+          <img src="./images/sbinn/fig1_parameter_trajectories_extension.png" alt="Each of 17 inferred parameters divided by its true value over 800,000 training iterations; in the final extension 16 settle at one and C2 stays near 0.24" loading="lazy"/>
+          <figcaption>Each inferred parameter divided by its true value during training. In the extension (shaded), 16 parameters settle at 1 and C<sub>2</sub> stays near 0.24.</figcaption>
+        </figure>
+
+        <figure class="result-figure">
+          <img src="./images/sbinn/fig7_profile_C2.png" alt="Re-optimised glucose misfit against fixed values of parameter C2; below the true value the misfit levels off at about 0.16 milligrams" loading="lazy"/>
+          <figcaption>Profile of C<sub>2</sub>: below the true value the re-optimised glucose misfit levels off at about 0.16 mg, so noise-free glucose data only weakly determine it.</figcaption>
+        </figure>
+
+        <p class="project-links"><a href="https://github.com/AdebanjiAdelowo/sbinn-ultradian-endocrine" target="_blank" rel="noopener noreferrer">Code &rarr;</a></p>

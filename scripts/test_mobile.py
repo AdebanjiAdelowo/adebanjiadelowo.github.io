@@ -3,7 +3,7 @@ import asyncio
 from pathlib import Path
 from playwright.async_api import async_playwright
 
-PAGES = ["index.html", "projects.html", "cv.html", "research.html", "projects/photoacoustic.html", "projects/burgers-rom.html", "projects/lorenz96.html", "projects/mixing.html", "projects/cylinder-flow.html"]
+PAGES = ["index.html", "projects.html", "cv.html", "research.html", "projects/photoacoustic.html", "projects/burgers-rom.html", "projects/lorenz96.html", "projects/mixing.html", "projects/cylinder-flow.html", "projects/spectral-ct.html", "projects/mrxi.html", "projects/image-inpainting.html", "projects/sbinn.html"]
 WIDTHS = [375, 768, 1280]
 BASE = "http://127.0.0.1:8765/"
 

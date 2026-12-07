@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "pino-darcy",
+    "href": "./physicsnemo-pino-darcy.html",
+    "title": "Physics-informed neural operators for Darcy flow",
+    "category": "Scientific ML · Neural operators",
+    "group": "learning",
+    "featured": true,
+    "purpose": "Does adding a physically consistent PDE residual make a Fourier Neural Operator more accurate?",
+    "summary": "After correcting a mismatch between the example’s residual and its dataset, physics-informed training cut mean test error by 21.6% against data-only training (five seeds), replicated on CUDA at 21.5%, on one fixed benchmark.",
+    "image": "images/physicsnemo-pino-darcy/cuda_replication.png",
+    "image_alt": "Per-seed test relative L2 error for data-only, shipped and corrected physics-weighted training on MPS and CUDA, and the paired improvement interval for each device",
+    "image_caption": "Per-seed test error and the CUDA replication"
+  },
+  {
+    "slug": "fno-darcy",
+    "href": "./physicsnemo-fno-darcy.html",
+    "title": "Fourier-mode study for neural-operator Darcy flow",
+    "category": "Scientific ML · Neural operators",
+    "group": "learning",
+    "purpose": "Do more Fourier modes buy better Darcy-flow predictions for the extra computation?",
+    "summary": "In a six-seed study at reduced 64 × 64 resolution, 8, 12 and 16 Fourier modes gave indistinguishable accuracy at the same training budget; the full-resolution case remains open.",
+    "image": "images/physicsnemo-fno-darcy/local_error_vs_modes.png",
+    "image_alt": "Darcy prediction error for 8, 12 and 16 Fourier modes across seeds in the reduced-resolution study",
+    "image_caption": "Prediction error for 8, 12 and 16 Fourier modes"
+  },
+  {
+    "slug": "meshgraphnet-vortex",
+    "href": "./physicsnemo-meshgraphnet-vortex.html",
+    "title": "Graph neural networks for vortex shedding",
+    "category": "Scientific ML · Graph neural networks",
+    "group": "learning",
+    "purpose": "Does deeper message passing help a graph model predict vortex shedding over long horizons?",
+    "summary": "Across nine reduced-budget models, deeper processors improved one-step accuracy, but none of 63 assessed rollouts kept the shedding going past step 100.",
+    "image": "images/physicsnemo-meshgraphnet-vortex/local_lh_onestep_vs_rollout.png",
+    "image_alt": "One-step prediction error compared with long-horizon rollout error for MeshGraphNet models of different processor depth",
+    "image_caption": "One-step accuracy against long-horizon rollout"
+  },
+  {
+    "slug": "cavity-pinns",
+    "href": "./physicsnemo-cavity-pinns.html",
+    "title": "Physics-informed networks for lid-driven cavity flow",
+    "category": "Scientific ML · Physics-informed networks",
+    "group": "learning",
+    "purpose": "How accurate is a physics-informed network for cavity flow when it is measured against a verified reference solution?",
+    "summary": "Against a finite-difference reference checked on published values, the tested loss and training recipe reached 38% velocity error at Re = 10, and one run collapsed to a constant field that satisfies the flow equations but ignores the moving lid.",
+    "image": "images/physicsnemo-ldc-pinns/official_fields.png",
+    "image_alt": "Reference speed, PINN-predicted speed and velocity error magnitude in the lid-driven cavity at Reynolds number 10",
+    "image_caption": "Reference speed, predicted speed and error at Re = 10"
+  }
+]
