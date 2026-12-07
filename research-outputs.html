@@ -52,22 +52,14 @@
       <h3>M.Sc. Thesis: Bounds on Mixing of Passive Scalars</h3>
       <p class="meta-line">University of L'Aquila, Italy · 2021</p>
       <p class="thesis-title-note">Formal thesis title: <em>&ldquo;Bounds on mixing of passive scalars advected by incompressible energy and enstrophy constrained flows and Anomalous dissipation&rdquo;</em>. The heading above provides a short descriptive title.</p>
-      <h3>Subsequent Python implementation, numerical report &amp; resolution study</h3>
-      <p class="meta-line">2026 · Extension of the 2021 thesis topic</p>
-      <p>I returned to this topic in 2026 and wrote new Python code and a numerical report. They build on my 2021 thesis but are not part of the original submitted thesis.</p>
       <p>
-        A self-contained, open-source Python implementation of the Lin-Thiffeault-Doering (LTD) optimal-mixing
-        scheme for passive scalar transport on the two-dimensional torus, ported from Gautam Iyer's original
-        MATLAB code, with a pseudo-spectral solver and adaptive RK45 time integration. It reproduces the original
-        thesis results exactly and extends them with a resolution study from N=32 to N=512. On fixed time windows
-        the fitted mixing-rate exponent converges at approximately second order; its apparent resolution dependence
-        under the original fitting protocol is primarily a moving-fit-window effect. The effective exponent varies
-        with time and with the tested initial data, so the computations do not establish a single universal or
-        asymptotic exponent.
+        The thesis studied the Iyer&ndash;Kiselev&ndash;Xu lower bounds on the mix norm for passive scalars in
+        incompressible, energy- and enstrophy-constrained flows, and the Lin&ndash;Thiffeault&ndash;Doering
+        optimal-stirring framework under the same constraints. I simulated optimal stirring with a pseudo-spectral
+        solver and compared the fitted mixing rates with the Iyer&ndash;Kiselev&ndash;Xu scaling.
       </p>
       <ul>
-        <li><a href="https://github.com/AdebanjiAdelowo/Master-Thesis/blob/main/RESOLUTION_STUDY.md" target="_blank" rel="noopener noreferrer">Resolution study (GitHub)</a></li>
-        <li><a href="https://github.com/AdebanjiAdelowo/Master-Thesis/raw/main/optimal_mixing_thesis_report.pdf" target="_blank" rel="noopener noreferrer">Numerical report (PDF)</a></li>
+        <li><a href="./projects/mixing.html">Case study: optimal mixing of passive scalars</a></li>
         <li><a href="https://github.com/AdebanjiAdelowo/Master-Thesis/raw/main/adelowo_thesis_pres.pdf" target="_blank" rel="noopener noreferrer">Defence presentation (PDF)</a></li>
         <li><a href="https://github.com/AdebanjiAdelowo/Master-Thesis" target="_blank" rel="noopener noreferrer">Code &amp; numerical experiments (GitHub)</a></li>
       </ul>
