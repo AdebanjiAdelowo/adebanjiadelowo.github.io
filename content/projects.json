@@ -21,15 +21,15 @@
     "category": "CFD · Reduced-order modelling",
     "group": "numerical",
     "contribution": "I implemented and verified a Fourier pseudo-spectral solver, built POD-Galerkin and DEIM reduced models, and ran a pre-registered validation that corrected a dealiasing defect and tested generalisation, stability and cost.",
-    "result": "In sample, the rank-32 reduced model reproduces its training trajectories to a mean error below 10⁻⁶; on 10 new initial conditions it fails at every tested viscosity (median error 0.98), because new flows lie outside the training subspace.",
+    "result": "In sample, the rank-32 reduced model reproduces its training trajectories to a mean error below 10⁻⁶; on 10 new initial conditions it fails at every tested viscosity (median relative error 0.98), because new flows lie outside the training subspace.",
     "image": "images/navier-stokes-2d/fom_vs_rom_train1_r32.jpg",
     "code": "https://github.com/AdebanjiAdelowo/navier-stokes-2d",
     "purpose": "Can a small reduced model reproduce, and predict, incompressible flow at a fraction of the cost?",
     "status": "Released v1.0.0 · pre-registered validation",
     "image_alt": "Full-order versus rank-32 reduced-order vorticity fields on a training trajectory at four times, with the reduced model matching the full-order flow",
-    "image_caption": "Research figure · open case study for context",
+    "image_caption": "Full-order vs rank-32 reduced vorticity on a training trajectory",
     "badge": "Verified results",
-    "summary": "Spectral flow solver verified to round-off and a reduced model that matches its training flows to below 10⁻⁶ error, but does not capture new flow realisations (median error 0.98 over 10 seeds)."
+    "summary": "Spectral flow solver verified to round-off and a reduced model that matches its training flows to below 10⁻⁶ error, but does not capture new flows: on 10 new initial conditions its median relative error is 0.98, close to 100%."
   },
   {
     "slug": "burgers-rom",
@@ -43,9 +43,9 @@
     "purpose": "How well can a smaller or learned model reproduce a nonlinear PDE solution?",
     "status": "Research implementation",
     "image_alt": "Three in-distribution test cases comparing ground truth, POD-ROM, DEIM-ROM, MLP surrogate, and FNO solutions of the viscous Burgers' equation",
-    "image_caption": "Research figure · open case study for context",
+    "image_caption": "POD, DEIM, MLP and FNO against ground truth on test cases",
     "badge": "Verified results",
-    "summary": "I compared classical reduced models with neural surrogates for Burgers’ equation. Across 40 in-distribution cases, POD reached 0.152% relative L² error, compared with 0.90% for FNO (five seeds)."
+    "summary": "I compared classical reduced models with neural surrogates for Burgers’ equation. On an unseen family of initial conditions, the POD reduced model kept its error at 1.7% while the FNO degraded to 22.6%; in distribution both did well (0.152% and 0.90%)."
   },
   {
     "slug": "lorenz96",
@@ -59,7 +59,7 @@
     "purpose": "Can we recover the state of a chaotic system when the observations are noisy and incomplete?",
     "status": "Research implementation",
     "image_alt": "Assimilation RMSE versus Gaspari-Cohn localisation radius, showing over an eleven-fold reduction relative to the unlocalized baseline at the best tested radius",
-    "image_caption": "Research figure · open case study for context",
+    "image_caption": "Analysis RMSE against localisation radius",
     "badge": "Verified results",
     "summary": "I tested an Ensemble Kalman filter on Lorenz-96. With the selected localisation radius, the RMSE fell from 4.63 to 0.41 across 10 seeds; the unlocalised filter had diverged."
   },
@@ -75,7 +75,7 @@
     "purpose": "Revisiting my master’s thesis on passive-scalar mixing with a Python solver and finer grids.",
     "status": "2021 thesis · resolution study extended in 2026",
     "image_alt": "Plot of log H-1 mix norm decaying linearly over time, alongside conserved L2, L4 and L8 norms",
-    "image_caption": "Research figure · open case study for context",
+    "image_caption": "Mix-norm decay alongside conserved Lᵖ norms",
     "summary": "I extended the thesis computations to N=512 and added 48 verification tests. When I fitted the mixing exponent over the same time window at each resolution, it converged at roughly second order."
   },
   {
@@ -90,7 +90,7 @@
     "purpose": "Checking a finite-element flow solver against established cylinder-flow benchmarks.",
     "status": "Research implementation · validation limitations documented",
     "image_alt": "Velocity magnitude with streamlines, pressure field, and vorticity field around the cylinder at the finest 2D-1 steady mesh",
-    "image_caption": "Research figure · open case study for context",
+    "image_caption": "Velocity, pressure and vorticity at the finest 2D-1 mesh",
     "badge": "Verified results",
     "summary": "I checked the Taylor–Hood solver’s convergence rates and compared its steady cylinder-flow predictions with published values. The velocity errors followed the expected O(h³)/O(h²) rates."
   }
