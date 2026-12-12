@@ -141,7 +141,7 @@
     "image": "images/inpainting/fig_comparison_blocks64.png",
     "code": "https://github.com/AdebanjiAdelowo/Image_inpainting",
     "purpose": "When does an edge-preserving total-variation model fill missing image regions better than a simple smooth fill—and can the solver be shown to converge?",
-    "status": "Verified solver · 88 offline tests · 95-case benchmark",
+    "status": "Verified solver · 95 offline tests · 95-case benchmark",
     "image_alt": "Five test images with a 64 by 64 pixel hole, filled by harmonic, biharmonic and total-variation inpainting, with the hole PSNR of each method",
     "image_caption": "One 64 × 64 hole filled by harmonic, biharmonic and TV inpainting",
     "badge": "Verified results",

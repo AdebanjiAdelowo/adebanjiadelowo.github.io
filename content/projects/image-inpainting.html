@@ -11,7 +11,7 @@
 
         <div class="research-facet">
           <h2 class="facet-label">Verification</h2>
-          <p>The 88 offline tests check the operators against explicit matrices, the proximal steps and the final optimum against an interior-point solver (to below 10<sup>&minus;6</sup> relative), and the iteration line by line against the published algorithm. Auditing my earlier notebooks showed that their inner sweep was not symmetric, so the convergence theorem did not apply to them; the corrected preconditioner satisfies the theorem’s conditions. The benchmark reproduces from the committed code to within 10<sup>&minus;8</sup> dB.</p>
+          <p>The 95 offline tests check the operators against explicit matrices, the proximal steps and the final optimum against an interior-point solver (to below 10<sup>&minus;6</sup> relative), and the iteration line by line against the published algorithm. Auditing my earlier notebooks showed that their inner sweep was not symmetric, so the convergence theorem did not apply to them; the corrected preconditioner satisfies the theorem’s conditions. The benchmark reproduces from the committed code to within 10<sup>&minus;8</sup> dB.</p>
         </div>
 
         <div class="research-facet">
@@ -25,17 +25,17 @@
 
         <div class="research-facet">
           <h2 class="facet-label">Limitations</h2>
-          <p>The model treats known pixels as exact, so it has no noise model, and it works on greyscale images. The benchmark uses five test images. A noise-aware, penalised TV model would be a separate extension.</p>
+          <p>The results above use greyscale images and treat the known pixels as exact, on a benchmark of five test images. The code now also has optional colour and noise-aware modes; these are covered by regression tests, but I have not benchmarked their reconstruction quality.</p>
         </div>
 
         <figure class="result-figure">
           <img src="./images/inpainting/fig_comparison_blocks64.png" alt="Five test images with a 64 by 64 pixel hole, filled by harmonic, biharmonic and total-variation inpainting, with the hole PSNR of each method" loading="lazy"/>
-          <figcaption>One 64 × 64 hole in five images: harmonic, biharmonic and TV inpainting after 200 and 1,500 iterations.</figcaption>
+          <figcaption>One 64 × 64 hole in five images: harmonic and biharmonic inpainting, my earlier TV solver after 200 iterations and the verified solver after 1,500.</figcaption>
         </figure>
 
         <figure class="result-figure">
           <img src="./images/inpainting/fig_psnr_vs_hole_size.png" alt="Hole PSNR against the maximum distance to a known pixel for harmonic, biharmonic and total-variation inpainting on five images" loading="lazy"/>
-          <figcaption>Reconstruction quality in the hole against the distance to the nearest known pixel, at a fixed damaged area; TV after 200 iterations falls behind on wide holes.</figcaption>
+          <figcaption>Reconstruction quality in the hole against the maximum distance to a known pixel, at a similar damaged area; my earlier TV solver, stopped after 200 iterations, falls behind on wide holes.</figcaption>
         </figure>
 
         <p class="project-links"><a href="https://github.com/AdebanjiAdelowo/Image_inpainting" target="_blank" rel="noopener noreferrer">Code &rarr;</a></p>
