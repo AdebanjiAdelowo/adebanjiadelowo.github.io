@@ -22,7 +22,7 @@ adebanjiadelowo.github.io/
 ├── skills.html             Technical skills
 ├── cv.html                 CV downloads
 ├── contact.html            Contact page
-├── roadmaps.html           Learning roadmaps (edit content/roadmaps.json and content/roadmaps.html)
+├── roadmaps.html           Forwards older links to https://proof-first-roadmaps.vercel.app/
 ├── assets/
 │   ├── css/site.css        Site styling
 │   └── js/nav.js           Navigation behaviour
