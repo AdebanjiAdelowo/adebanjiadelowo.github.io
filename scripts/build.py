@@ -10,6 +10,8 @@ import argparse
 import json
 import re
 
+import roadmaps
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://adebanjiadelowo.github.io/'
 PROJECTS = json.loads((ROOT/'content/projects.json').read_text())
@@ -240,6 +242,7 @@ def outputs():
     for p in PROJECTS:
         name='projects/'+p['slug']+'.html'
         result[name]=render(name,p['title'],p['result'],case_study(p),'projects')
+    result['roadmaps.html']=roadmaps.render((ROOT/'templates/roadmaps.html').read_text(),BASE)
     urls=[BASE+('' if name=='index.html' else name) for name in result if name.removesuffix('.html') not in MOVED]
     result['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{url}</loc></url>\n' for url in urls)+'</urlset>\n'
     return result
