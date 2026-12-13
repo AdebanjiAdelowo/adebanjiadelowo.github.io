@@ -12,8 +12,9 @@ scientific/engineering ML systems.
 ```
 adebanjiadelowo.github.io/
 ├── index.html              Landing page
-├── projects.html           Project portfolio
-├── research.html           Research interests
+├── projects.html           Research and projects, by theme
+├── research.html           Forwards older links to projects.html
+├── about.html              Background, approach, teaching and awards
 ├── physicsnemo.html        Five ongoing PhysicsNeMo studies and interim results
 ├── research-outputs.html   Papers, reports, and thesis writeups
 ├── experience.html         Professional experience

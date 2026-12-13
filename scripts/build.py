@@ -30,7 +30,10 @@ THEMES = [
      'Solvers I built and checked against convergence rates, manufactured solutions and published benchmarks, from turbulence and cylinder flow to the mixing problem of my M.Sc. thesis.',
      ['navier-stokes', 'cylinder-flow', 'mixing']),
 ]
-FEATURED = ['photoacoustic', 'navier-stokes', 'spectral-ct', 'pino-darcy']
+# The flagship section on the home page shows 'mixing', the M.Sc. thesis; these follow it as cards.
+FEATURED = ['photoacoustic', 'navier-stokes', 'pino-darcy']
+MOVED = {'research': 'projects'}  # old pages that now forward to another page
+NAV = [('index','Home'),('projects','Research & Projects'),('experience','Experience'),('about','About'),('cv','CV'),('contact','Contact')]
 # Plain-language wording for the home page; the project index and case studies keep the technical text.
 HOME_TEXT = {
     'photoacoustic': {
@@ -43,18 +46,19 @@ HOME_TEXT = {
         'purpose': 'Can a small model replace an expensive flow simulation?',
         'summary': 'It reproduced the flows it was built from almost perfectly, but failed on new ones, with a typical error close to 100%. Fitting known data well was no guarantee of predicting anything new.',
         'image_caption': 'Full simulation (top) and small model (bottom) on a flow it was built from'},
-    'spectral-ct': {
-        'purpose': 'Can a CT scan tell contrast dye from calcium?',
-        'summary': 'In simulation, estimating both materials directly from the photon counts gave the most accurate maps when the scanner model was exact. When the detector settings were slightly wrong, that advantage reversed.',
-        'image_caption': 'Iodine and calcium maps from four methods at two photon counts'},
     'pino-darcy': {
         'purpose': 'Does teaching a neural network the physics make it more accurate?',
         'summary': 'In this test, yes. After I corrected a mismatch between the original example and its data, adding the governing equation to training cut the average error by 21.6%. A repeat on different hardware gave 21.5%. Both used one benchmark.',
         'image_caption': 'Error for each training run, on two types of hardware'},
 }
+FLAGSHIP = ('<section class="flagship" aria-labelledby="flagship"><p class="eyebrow">Flagship project · M.Sc. thesis</p>'
+    '<h2 id="flagship">What is the fastest way to stir a fluid?</h2>'
+    '<p>Stirring spreads dye through water, or heat through air. With a limit on how strongly you can stir, the shape of the flow matters. My master’s thesis at the University of L’Aquila studied how fast mixing can be, and simulated a strategy that picks the best stirring motion at every instant.</p>'
+    '<div class="flagship-body"><figure><a class="figure-link" href="./images/thesis/home_frames.png" aria-label="Open figure at full resolution">{image}</a><figcaption>Four patches of dye (red and blue) stretched into thin threads; t is time in the simulation.</figcaption></figure>'
+    '<ul class="flagship-stats"><li><strong>8 pattern sizes</strong><span>simulated and compared with a proven limit on how fast any flow can mix</span></li><li><strong>5 grid sizes</strong><span>in a later check: over matching time windows, the fitted result barely changed</span></li><li><strong>No single rate</strong><span>mixing speed depended on the starting pattern and changed over time</span></li></ul></div>'
+    '<p>The theory sets a speed limit; it does not promise that this strategy reaches it. I wrote the Python solver as a port of Gautam Iyer’s MATLAB code, then added tests and the finer-grid study after the thesis.</p>'
+    '<div class="cta-row"><a class="btn btn-primary" href="./projects/mixing.html">Read the case study</a><a class="btn btn-outline" href="https://github.com/AdebanjiAdelowo/Master-Thesis">View code and thesis ↗</a></div></section>')
 HOME_WORK = [
-    ('Industry · Aviation', 'Flight monitoring at Intuos', './experience.html', 'What was the aircraft doing at each moment of the flight?',
-     'I built models that recognise flight phases from telemetry, with an F1 score of 0.98 on the evaluation set, and a monitoring dashboard used by more than 200 people.', 'Read about my experience →'),
     ('Applied AI · Document search', 'Multimodal Visual RAG', 'https://github.com/AdebanjiAdelowo/multimodal-visual-rag', 'Can AI find the right page in a textbook full of charts and tables?',
      'Across 1,360 pages, a small image-based search model did not beat searching the text. A larger one did, scoring 0.739 on a standard ranking measure (nDCG@10), against 0.689 for the best text-only search.', 'View code and results ↗'),
 ]
@@ -123,18 +127,18 @@ def home():
     total=len(CARDS)
     themes=''.join(f'<div><h3><a href="./projects.html#{tid}">{escape(title)}</a></h3><p>{escape(intro)} ({len(slugs)} projects)</p></div>' for tid,_,title,intro,slugs in THEMES)
     return ('<p class="hero-role">Applied Mathematician &amp; Machine Learning Engineer</p>'
-        '<p class="hero-statement">I build and test machine-learning models for engineering and science.</p>'
-        '<p class="lede">In industry, I work with aircraft flight data. In my own research, I check where a model can be trusted, where it fails and why.</p>'
-        f'<div class="stat-row home-stats"><div class="stat"><span class="stat-value">0.98</span><span class="stat-label">F1 score for recognising flight phases at Intuos</span></div><div class="stat"><span class="stat-value">200+</span><span class="stat-label">people using a monitoring dashboard I built</span></div><div class="stat"><span class="stat-value">{total}</span><span class="stat-label">research case studies, including what did not work</span></div></div>'
-        '<div class="cta-row hero-actions"><a href="#selected-work" class="btn btn-primary">See my work</a><a href="./cv.html" class="btn btn-outline">View CVs</a><a href="./contact.html" class="btn btn-outline">Contact me</a></div>'
+        '<p class="hero-statement">I find out when machine-learning models can be trusted in engineering and science.</p>'
+        '<p class="lede">I build models, then test them where they are most likely to fail. My background is in applied mathematics, and my research covers fluid flow, imaging and physics-based AI.</p>'
+        '<div class="cta-row hero-actions"><a href="#flagship" class="btn btn-primary">See my work</a><a href="./cv.html" class="btn btn-outline">View CVs</a><a href="./contact.html" class="btn btn-outline">Contact me</a></div>'
         '<p class="availability">I am interested in research, PhD and engineering roles where I can put my mathematics and software experience to work.</p>'
-        f'<section class="home-section" aria-labelledby="selected-work"><div class="section-heading"><h2 id="selected-work">Selected work</h2><a href="./projects.html">All {total} case studies by theme →</a></div><div class="project-grid">'+work+selected+'</div></section>'
+        +FLAGSHIP.replace('{image}',image('images/thesis/home_frames.png','Six simulation frames from t = 0 to t = 1.3 in which four square patches of red and blue dye are stretched into thin curved threads'))+
+        f'<section class="home-section" aria-labelledby="selected-work"><div class="section-heading"><h2 id="selected-work">More selected work</h2><a href="./projects.html">All {total} case studies by theme →</a></div><div class="project-grid">'+selected+work+'</div></section>'
         '<section class="home-section audience-paths" aria-labelledby="explore-by-goal"><h2 id="explore-by-goal">Find what you need</h2><div class="audience-grid">'
-        '<article class="audience-card"><h3>Researchers &amp; PhD supervisors</h3><p>Numerical PDEs, inverse problems and scientific machine learning. Each case study gives the question, how I checked the result and where the conclusion stops holding.</p><a class="section-link" href="./research.html">Research overview →</a> <a class="section-link" href="./research-outputs.html">Research outputs →</a> <a class="section-link" href="./cv.html#academic-cv">Academic CV →</a></article>'
-        '<article class="audience-card"><h3>ML &amp; software engineering teams</h3><p>Models, data pipelines, APIs and dashboards for aviation, vending-machine operations and manufacturing.</p><a class="section-link" href="./experience.html">Professional experience →</a> <a class="section-link" href="./skills.html">Skills →</a> <a class="section-link" href="./cv.html#industry-cv">Industry CV →</a></article>'
+        '<article class="audience-card"><h3>Researchers &amp; PhD supervisors</h3><p>Numerical PDEs, inverse problems and scientific machine learning. Each case study gives the question, how I checked the result and where the conclusion stops holding.</p><a class="section-link" href="./projects.html">Research &amp; projects →</a> <a class="section-link" href="./research-outputs.html">Research outputs →</a> <a class="section-link" href="./cv.html#academic-cv">Academic CV →</a></article>'
+        '<article class="audience-card"><h3>ML &amp; software engineering teams</h3><p>Python, PyTorch, SQL, FastAPI, Docker and AWS, from data pipelines to tested models.</p><a class="section-link" href="./experience.html">Professional experience →</a> <a class="section-link" href="./skills.html">Skills →</a> <a class="section-link" href="./cv.html#industry-cv">Industry CV →</a></article>'
         '</div></section>'
         '<section class="home-section" aria-labelledby="research-themes"><h2 id="research-themes">Research themes</h2><div class="theme-list">'+themes+'</div></section>'
-        '<section class="home-section" aria-labelledby="background"><h2 id="background">Background</h2><p>M.Sc. in Mathematical Engineering, University of L’Aquila; B.Sc. in Mathematics, Obafemi Awolowo University.</p><a href="./education.html">Education →</a></section><section class="contact-panel" aria-labelledby="collaboration"><h2 id="collaboration">Have a question, a role or a research idea?</h2><a class="btn btn-primary" href="./contact.html">Get in touch</a></section>')
+        '<section class="home-section" aria-labelledby="background"><h2 id="background">Background</h2><p>M.Sc. in Mathematical Engineering, University of L’Aquila; B.Sc. in Mathematics, Obafemi Awolowo University.</p><a href="./about.html">More about me →</a></section><section class="contact-panel" aria-labelledby="collaboration"><h2 id="collaboration">Have a question, a role or a research idea?</h2><a class="btn btn-primary" href="./contact.html">Get in touch</a></section>')
 
 def project_index():
     listed=[slug for *_,slugs in THEMES for slug in slugs]
@@ -144,7 +148,7 @@ def project_index():
     for tid,group,title,intro,slugs in THEMES:
         extra='<p><a class="section-link" href="./physicsnemo.html">All five PhysicsNeMo studies, with interim results and next experiments →</a></p>' if tid=='scientific-ml' else ''
         groups+=f'<section class="project-group" aria-labelledby="{tid}"><div class="section-heading"><h2 id="{tid}">{escape(title)}</h2><p class="project-count">{len(slugs)} projects</p></div><p>{escape(intro)}</p><div class="project-grid">'+theme_cards(slugs)+'</div>'+extra+'</section>'
-    return f'<p class="lede">Here are {len(CARDS)} research problems I have worked through, grouped by theme. Each case study starts from a plain question, explains what I tried and how I checked the results, and links to the code.</p>'+jump+groups+GENAI_PROJECTS+ADDITIONAL_PROJECTS
+    return f'<p class="lede">I started in applied mathematics, and I still begin by asking what the equations say and how a result can be checked. Here are {len(CARDS)} research problems, grouped by theme. Each case study starts from a plain question, explains what I tried and how I checked it, and links to the code.</p><p><a class="section-link" href="./research-outputs.html">Theses and research software →</a> <a class="section-link" href="./cv.html#academic-cv">Academic CV →</a></p>'+jump+groups+GENAI_PROJECTS+ADDITIONAL_PROJECTS
 
 def case_study(p):
     detail=(ROOT/f"content/projects/{p['slug']}.html").read_text()
@@ -181,16 +185,17 @@ def case_study(p):
     return prefix+detail+f'<p class="back-link"><a href="./projects.html#{p["slug"]}">← Back to project index</a></p>'
 
 PAGES={
- 'index':('Adebanji Adelowo','Applied mathematician and machine learning engineer who builds and tests models for engineering and science.'),
+ 'index':('Adebanji Adelowo','Applied mathematician and machine learning engineer who finds out when models can be trusted in engineering and science.'),
  'cv':('CV','Download my industry CV for machine learning, data science, and engineering roles.'),
- 'projects':('Projects','Numerical simulation, inverse problems, scientific ML, and engineering case studies with evaluation settings and limitations.'),
+ 'projects':('Research & Projects','Numerical simulation, inverse problems, scientific ML, and engineering case studies with evaluation settings and limitations.'),
  'physicsnemo-pino-darcy':('PINO Darcy','PhysicsNeMo PINO Darcy study: experimental scope, results, figures and next steps.'),
  'physicsnemo-fno-darcy':('FNO Darcy','PhysicsNeMo FNO Darcy study: experimental scope, results, figures and next steps.'),
  'physicsnemo-meshgraphnet-vortex':('MeshGraphNet Vortex','PhysicsNeMo MeshGraphNet Vortex study: experimental scope, results, figures and next steps.'),
  'physicsnemo-stokes-meshgraphnet':('Stokes MeshGraphNet','PhysicsNeMo Stokes MeshGraphNet study: experimental scope, results, figures and next steps.'),
  'physicsnemo-cavity-pinns':('Lid-driven cavity PINNs','PhysicsNeMo Lid-driven cavity PINNs study: experimental scope, results, figures and next steps.'),
  'physicsnemo':('PhysicsNeMo Research','Five PhysicsNeMo studies with interim results and next experimental steps.'),
- 'research':('Research','Research in numerical PDEs, inverse problems, uncertainty quantification, reduced-order modelling, and scientific machine learning.'),
+ 'research':('Research','Research and projects are now together on one page.'),
+ 'about':('About','Adebanji Adelowo: mathematics in Nigeria, mathematical engineering in Italy, and machine learning for engineering and science.'),
  'experience':('Experience','Professional experience in data science, machine learning, aviation analytics, and engineering software.'),
  'education':('Education','Mathematics and mathematical engineering education, thesis work, academic awards, and mentorship.'),
  'skills':('Skills','Mathematical methods, scientific computing, machine learning, and software engineering skills.'),
@@ -203,10 +208,10 @@ def render(filename,heading,description,content,active='',home_page=False):
     nested='/' in filename
     root='../' if nested else './'
     links=[]
-    for slug,label in [('index','Home'),('research','Research'),('projects','Projects'),('experience','Experience'),('cv','CV'),('contact','Contact')]:
+    for slug,label in NAV:
         href=root+(slug+'.html')
         attrs=' aria-current="page"' if active==slug else ''
-        links.append(f'<li><a href="{href}"{attrs}>{label}</a></li>')
+        links.append(f'<li><a href="{href}"{attrs}>{escape(label)}</a></li>')
     # Replace legacy project anchors with direct case-study routes, preserving index anchors externally.
     for slug in BY_SLUG:
         content=content.replace(f'href="./projects.html#{slug}"',f'href="./projects/{slug}.html"') if not nested else content
@@ -229,12 +234,16 @@ def outputs():
     result={}
     for slug,(heading,description) in PAGES.items():
         content=home() if slug=='index' else project_index() if slug=='projects' else (ROOT/f'content/{slug}.html').read_text()
-        result[slug+'.html']=render(slug+'.html',heading,description,content,slug,slug=='index')
+        page=render(slug+'.html',heading,description,content,slug,slug=='index')
+        if slug in MOVED:
+            target=MOVED[slug]+'.html'
+            page=page.replace(BASE+slug+'.html',BASE+target).replace('<meta charset="UTF-8">',f'<meta charset="UTF-8">\n<meta http-equiv="refresh" content="0; url=./{target}">',1)
+        result[slug+'.html']=page
     for p in PROJECTS:
         name='projects/'+p['slug']+'.html'
         result[name]=render(name,p['title'],p['result'],case_study(p),'projects')
     result['roadmaps.html']=roadmaps.render((ROOT/'templates/roadmaps.html').read_text(),BASE)
-    urls=[BASE+('' if name=='index.html' else name) for name in result]
+    urls=[BASE+('' if name=='index.html' else name) for name in result if name.removesuffix('.html') not in MOVED]
     result['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{url}</loc></url>\n' for url in urls)+'</urlset>\n'
     return result
 

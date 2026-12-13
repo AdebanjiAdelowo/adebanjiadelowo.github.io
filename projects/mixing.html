@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Optimal mixing of passive scalars | Adebanji Adelowo</title>
-<meta name="description" content="Under optimal stirring, the H⁻¹ mix norm decays at a steady exponential rate over the resolved interval while the conserved Lᵖ norms stay fixed; I compared the fitted mixing rates with the Iyer–Kiselev–Xu scaling, which is a lower bound rather than a rate the strategy must attain.">
+<meta name="description" content="Smaller patterns mixed faster, but no single mixing rate described them all: the rate changed over time and with the starting pattern. The theory sets a speed limit on mixing, and these simulations do not show that the strategy reaches it.">
 <link rel="canonical" href="https://adebanjiadelowo.github.io/projects/mixing.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Adebanji Adelowo">
 <meta property="og:title" content="Optimal mixing of passive scalars | Adebanji Adelowo">
-<meta property="og:description" content="Under optimal stirring, the H⁻¹ mix norm decays at a steady exponential rate over the resolved interval while the conserved Lᵖ norms stay fixed; I compared the fitted mixing rates with the Iyer–Kiselev–Xu scaling, which is a lower bound rather than a rate the strategy must attain.">
+<meta property="og:description" content="Smaller patterns mixed faster, but no single mixing rate described them all: the rate changed over time and with the starting pattern. The theory sets a speed limit on mixing, and these simulations do not show that the strategy reaches it.">
 <meta property="og:url" content="https://adebanjiadelowo.github.io/projects/mixing.html">
 <meta property="og:image" content="https://adebanjiadelowo.github.io/images/social/portfolio.png">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
   <div class="masthead__inner-wrap">
     <a href="../index.html" class="site-title">Adebanji Adelowo</a>
     <button class="nav-hamburger" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links" hidden><span class="navicon" aria-hidden="true"></span></button>
-    <nav aria-label="Main navigation"><ul class="nav-links" id="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../research.html">Research</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../cv.html">CV</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    <nav aria-label="Main navigation"><ul class="nav-links" id="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../projects.html" aria-current="page">Research &amp; Projects</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../about.html">About</a></li><li><a href="../cv.html">CV</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
   </div>
 </header>
 <main id="main" tabindex="-1">
@@ -48,43 +48,77 @@
     <a class="breadcrumb" href="../projects.html">← Projects</a>
     <h1 class="page-title">Optimal mixing of passive scalars</h1>
     <div class="page-content"><p class="eyebrow case-category">M.Sc. thesis · Applied mathematics</p>
-<div class="contribution"><h2>My contribution</h2><p>In my 2021 M.Sc. thesis (University of L’Aquila) I studied the Iyer–Kiselev–Xu lower bounds on the mix norm and the Lin–Thiffeault–Doering optimal-stirring framework under energy and enstrophy constraints, and simulated optimal stirring with a pseudo-spectral solver.</p></div>
-<p class="project-status">2021 M.Sc. thesis · University of L’Aquila</p>
-<p class="case-result">Under optimal stirring, the H⁻¹ mix norm decays at a steady exponential rate over the resolved interval while the conserved Lᵖ norms stay fixed; I compared the fitted mixing rates with the Iyer–Kiselev–Xu scaling, which is a lower bound rather than a rate the strategy must attain.</p>
+<div class="contribution"><h2>My contribution</h2><p>For my 2021 master’s thesis at the University of L’Aquila, I studied the mathematical limits on how fast a fluid can mix, then simulated a strategy that picks the best stirring motion at every instant. In 2026 I tested those simulations again on much finer grids.</p></div>
+<p class="project-status">2021 M.Sc. thesis · University of L’Aquila · finer-grid study added in 2026</p>
+<p class="case-result">Smaller patterns mixed faster, but no single mixing rate described them all: the rate changed over time and with the starting pattern. The theory sets a speed limit on mixing, and these simulations do not show that the strategy reaches it.</p>
 <div class="cta-row"><a class="btn btn-primary" href="https://github.com/AdebanjiAdelowo/Master-Thesis">View source code ↗</a><a class="btn btn-outline" href="../projects.html#mixing">All projects</a></div><p class="method-tags"><span class="tag">Partial Differential Equations</span><span class="tag">Fluid Dynamics</span><span class="tag">Optimal Control</span><span class="tag">Pseudo-Spectral Methods</span></p>
-<p class="thesis-title-note">Formal M.Sc. thesis title: <em>&ldquo;Bounds on mixing of passive scalars advected by incompressible energy and enstrophy constrained flows and Anomalous dissipation&rdquo;</em> (Univ. of L'Aquila, 2021). The heading above is this project's own descriptive title.</p>
         <div class="research-facet">
           <h2 class="facet-label">Research question</h2>
-          <p>Stirring a fluid mixes whatever it carries, such as dye in water or heat in air. My thesis asked how quickly an incompressible flow can mix a passive scalar when the energy or enstrophy available to the flow is limited, and how close a practical stirring strategy comes to the best rate that theory allows.</p>
+          <p>Stir milk into coffee and it stretches into thinner and thinner threads until the two look like one. Stirring harder helps, but so does stirring cleverly. My thesis asked: if the strength of the stirring is limited, how fast can a fluid mix something that simply drifts along with it?</p>
+          <p>There are two sides to the question. Theory gives a limit that no flow can beat. Simulation shows what one good strategy does in practice.</p>
         </div>
+
+        <figure class="result-figure">
+          <a class="figure-link" href="../images/thesis/home_frames.png" aria-label="Open figure at full resolution"><img src="../images/thesis/home_frames.png" alt="Six simulation frames from t = 0 to t = 1.3 in which four square patches of red and blue dye are stretched into thin curved threads" loading="lazy" width="852" height="584" decoding="async"></a>
+          <figcaption>Four patches of dye (red and blue) under the stirring strategy, on a 64 &times; 64 grid. The flow stretches them into threads until the grid can no longer follow the detail. <span class="figure-hint">Select figure to enlarge.</span></figcaption>
+        </figure>
 
         <div class="research-facet">
           <h2 class="facet-label">Methodology</h2>
-          <p>On the analytical side, I studied the Iyer&ndash;Kiselev&ndash;Xu lower bounds on the mix norm for passive scalars advected by energy- and enstrophy-constrained incompressible flows, together with the Lin&ndash;Thiffeault&ndash;Doering framework, which chooses the stirring velocity at each instant to make the mix norm decrease as fast as possible under the constraint. On the computational side, I simulated this optimal stirring on the two-dimensional torus with a pseudo-spectral (FFT) solver, a Leray projection to keep the flow incompressible and adaptive Runge&ndash;Kutta time integration, and compared the fitted mixing rates with the Iyer&ndash;Kiselev&ndash;Xu scaling.</p>
+          <p><strong>The theory.</strong> I studied the Iyer&ndash;Kiselev&ndash;Xu lower bounds on the mix norm for passive scalars in incompressible flows with limited energy or enstrophy. The mix norm (H&#8315;&sup1;) measures how unmixed the fluid still is: it falls as the pattern gets finer. A lower bound on it is therefore a limit on mixing speed.</p>
+          <p><strong>The strategy.</strong> I simulated the Lin&ndash;Thiffeault&ndash;Doering method, which chooses, at every instant, the flow that makes the mix norm fall fastest for a fixed enstrophy. It is greedy: the best choice now is not always the best plan overall.</p>
+          <p><strong>The solver.</strong> The flow lives on a two-dimensional periodic square. The solver uses a Fourier pseudo-spectral method, a Leray projection to keep the flow incompressible and adaptive Runge&ndash;Kutta time steps. I ran eight sizes of starting pattern and compared how the mixing rate changed with size against the scaling in the theory.</p>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Credit</h2>
+          <p>My Python solver is a port of <a href="https://www.math.cmu.edu/~gautam/research/201208-mix-bounds/">Gautam Iyer&rsquo;s MATLAB code</a>, and the bounds and the stirring strategy are the published work of the authors named above. My own part was the study of that theory, the Python version, the thesis simulations and, later, the tests and the finer-grid study below.</p>
         </div>
 
         <div class="research-facet">
           <h2 class="facet-label">Experimental setup and verification</h2>
-          <p>Transport by an incompressible flow conserves every L<sup>p</sup> norm of the scalar, so I tracked the L&sup2;, L&#8308; and L&#8312; norms throughout each run as a check on the numerics, and stopped each run once the scalar was no longer resolved on the grid.</p>
+          <p>Stirring moves dye around but does not create or destroy it, so the L&sup2;, L&#8308; and L&#8312; norms should stay constant. I tracked them in every run and stopped a run once they drifted by more than 0.1%, a sign that the threads had become too thin for the grid. Automated tests added after the thesis check the solver against exact solutions and reproduce the original rate tables exactly.</p>
         </div>
 
         <div class="research-facet">
           <h2 class="facet-label">Quantitative findings</h2>
-          <p>Under the optimal stirring strategy, the H&#8315;&sup1; mix norm decays at a steady exponential rate over the resolved interval while the conserved norms stay fixed. The Iyer&ndash;Kiselev&ndash;Xu scaling I compared against belongs to a theoretical lower bound on the mix norm: it limits how fast any admissible flow can mix, and it is not a rate that this particular strategy must attain.</p>
+          <p>Smaller starting patterns mixed faster. In the thesis I described this with one number, the exponent &alpha; in &ldquo;mixing rate &prop; size<sup>&minus;&alpha;</sup>&rdquo;. On a 64 &times; 64 grid it came out as 1.78, against 1 for the scaling in the theory. The theory is a limit on every flow, not a prediction for this strategy, so the two do not have to agree. My companion report repeated the runs on a coarser 32 &times; 32 grid and got 1.61, which raised a question: was the grid changing the answer?</p>
+        </div>
+
+        <div class="research-facet">
+          <h2 class="facet-label">Finer-grid study, 2026</h2>
+          <p>Five years later I returned to that question and repeated the experiment on grids from 32 &times; 32 up to 512 &times; 512.</p>
+          <div class="stat-row">
+            <div class="stat"><span class="stat-value">&lt; 0.005</span><span class="stat-label">Change in the exponent from the coarsest to the finest grid, over the same time windows</span></div>
+            <div class="stat"><span class="stat-value">1.78 &rarr; 1.40</span><span class="stat-label">Exponent from 64 to 512 grid points, when each run uses its own time window</span></div>
+            <div class="stat"><span class="stat-value">0.65 to 0.85</span><span class="stat-label">Exponent for a second starting pattern, on grids of 64 and finer</span></div>
+          </div>
+          <ul>
+            <li><strong>The grid was not the main cause.</strong> Over matching time windows, the answer barely changed with the grid. A finer grid can follow the threads for longer, so the thesis method was fitting later and later times.</li>
+            <li><strong>The mixing rate is not steady.</strong> For every pattern size it rises to a peak and then falls, so any single number describes only the time window it was fitted on.</li>
+            <li><strong>The starting pattern matters.</strong> A second family of patterns gave clearly different exponents. These simulations do not support one universal rate for this strategy.</li>
+          </ul>
         </div>
 
         <figure class="result-figure">
-          <a class="figure-link" href="../images/thesis/thesis_02.png" aria-label="Open figure at full resolution"><img src="../images/thesis/thesis_02.png" alt="Plot of log H-1 mix norm decaying linearly over time, alongside conserved L2, L4 and L8 norms" loading="lazy" width="1308" height="429" decoding="async"></a>
-          <figcaption>H&#8315;&sup1; mix norm decays approximately linearly on a log scale over the resolved interval, while the conserved L&sup2;, L&#8308; and L&#8312; norms remain &asymp; 1 until the resolution check stops the run. <span class="figure-hint">Select figure to enlarge.</span></figcaption>
+          <a class="figure-link" href="../images/thesis/resolution_exponent.png" aria-label="Open figure at full resolution"><img src="../images/thesis/resolution_exponent.png" alt="Fitted exponent against grid resolution from 32 to 512: the thesis method rises from 1.61 to 1.78 and then falls to 1.40, while exponents fitted on fixed time windows stay flat" loading="lazy" width="1342" height="541" decoding="async"></a>
+          <figcaption>Fitted exponent against grid size. Black: each grid uses its own time window, as in the thesis. Blue: the time window is held fixed, and the lines are flat. Dotted: the scaling in the theory, which is a benchmark and not a prediction. <span class="figure-hint">Select figure to enlarge.</span></figcaption>
+        </figure>
+
+        <figure class="result-figure">
+          <a class="figure-link" href="../images/thesis/resolution_decay_rate.png" aria-label="Open figure at full resolution"><img src="../images/thesis/resolution_decay_rate.png" alt="Left: instantaneous mixing rate for eight pattern sizes on the 512 grid, each rising to a peak and then falling. Right: the exponent fitted at a fixed time falls from about 2.9 to near 1 and keeps changing" loading="lazy" width="1271" height="547" decoding="async"></a>
+          <figcaption>Left: the mixing rate over time for eight pattern sizes (a) on the finest grid. Right: the exponent fitted at each moment. It passes near 1 and keeps changing, which does not show that the strategy reaches the theoretical scaling. <span class="figure-hint">Select figure to enlarge.</span></figcaption>
         </figure>
 
         <div class="research-facet">
           <h2 class="facet-label">Limitations</h2>
-          <p>The simulations cover a finite resolved time and the initial data I tested, so the fitted rates describe those runs rather than a general law. Optional molecular diffusion is implemented but was not studied systematically.</p>
+          <p>The finest grid, 512 &times; 512, has not been checked against a finer one. Every run covers a limited time, the pattern sizes span less than a factor of two, and only two families of starting pattern were compared across grids. The long-time behaviour is not settled. Molecular diffusion is available in the code but was not studied systematically.</p>
         </div>
 
+        <p class="thesis-title-note">Formal M.Sc. thesis title: <em>&ldquo;Bounds on mixing of passive scalars advected by incompressible energy and enstrophy constrained flows and Anomalous dissipation&rdquo;</em> (University of L&rsquo;Aquila, 2021). The heading above is a shorter descriptive title. The finer-grid study is later work and was not part of the submitted thesis.</p>
         <p class="project-links">
-          <a href="https://github.com/AdebanjiAdelowo/Master-Thesis/raw/main/adelowo_thesis_pres.pdf" target="_blank" rel="noopener noreferrer">Defence presentation (PDF) &rarr;</a>
+          <a href="https://github.com/AdebanjiAdelowo/Master-Thesis/raw/main/adelowo_thesis_pres.pdf" target="_blank" rel="noopener noreferrer">Presentation slides, 2022 (PDF) &rarr;</a>
+          <a href="https://github.com/AdebanjiAdelowo/Master-Thesis/blob/main/RESOLUTION_STUDY.md" target="_blank" rel="noopener noreferrer">Finer-grid study in full &rarr;</a>
           <a href="https://github.com/AdebanjiAdelowo/Master-Thesis" target="_blank" rel="noopener noreferrer">Code &rarr;</a>
         </p>
 <div class="research-facet"><h2 class="facet-label">Reproducibility</h2><p>I have linked the source code and available experiment records so others can inspect how the work was done. The findings are specific to the setup described here.</p></div><p class="back-link"><a href="../projects.html#mixing">← Back to project index</a></p></div>
