@@ -2,254 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>location.replace('https://proof-first-roadmaps.vercel.app/' + location.hash);</script>
+<meta http-equiv="refresh" content="1; url=https://proof-first-roadmaps.vercel.app/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proof-first tech roadmaps | Adebanji Adelowo</title>
-<meta name="description" content="Free six-month roadmaps for AI engineering, machine learning engineering and scientific machine learning, with checks to pass each month.">
-<link rel="canonical" href="https://adebanjiadelowo.github.io/roadmaps.html">
+<title>Proof-First Roadmaps have moved</title>
+<meta name="description" content="The learning roadmaps now have their own website.">
+<link rel="canonical" href="https://proof-first-roadmaps.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Adebanji Adelowo">
-<meta property="og:title" content="Proof-first tech roadmaps | Adebanji Adelowo">
+<meta property="og:title" content="Proof-First Roadmaps">
 <meta property="og:description" content="Free six-month roadmaps for AI engineering, machine learning engineering and scientific machine learning, with checks to pass each month.">
-<meta property="og:url" content="https://adebanjiadelowo.github.io/roadmaps.html">
-<meta property="og:image" content="https://adebanjiadelowo.github.io/images/social/portfolio.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Adebanji Adelowo: applied mathematics and scientific machine learning">
+<meta property="og:url" content="https://proof-first-roadmaps.vercel.app/">
+<meta property="og:image" content="https://proof-first-roadmaps.vercel.app/sharing.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://adebanjiadelowo.github.io/images/social/portfolio.png">
-<link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./assets/css/roadmaps.css">
-<script src="./assets/js/roadmaps.js" defer></script>
+<link rel="stylesheet" href="./assets/css/site.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
-<nav class="top" aria-label="Main navigation"><a href="./index.html">Adebanji Adelowo</a><a href="./projects.html">Research &amp; Projects</a><a href="./about.html">About</a><a href="./contact.html">Contact</a></nav>
-<main id="main" tabindex="-1">
-<header class="band land"><div class="in hero">
-<div><h1>Six-month tech roadmaps where every month ends in proof</h1>
-<p>Each month tells you what to learn, what to build and which checks to pass before you move on. You finish with six things you can show an employer.</p>
-<nav class="tabs" aria-label="Choose a roadmap"><a href="#ai">AI engineer</a><a href="#ml">Machine learning engineer</a><a href="#sci">Scientific machine learning</a></nav></div>
-<svg id="map" viewBox="0 0 680 500" role="group" aria-label="Map of the six months. Select a month to go to it."></svg>
-</div></header>
-<section class="roadmap" id="ai" aria-labelledby="ai-name">
-<div class="band"><div class="in"><h2 id="ai-name">AI engineer roadmap</h2><p class="gap">Build applications on top of language models, and measure whether their answers can be trusted.</p>
-<div class="facts"><div><h3>Start here if</h3><p>You are new to code or already write some Python.</p></div><div><h3>You will need</h3><p>A laptop and about 12 hours a week. Small local models are enough.</p></div><div><h3>You finish with</h3><p>A deployed question-answering system with a published evaluation.</p></div></div>
-<div class="months">
-<article class="month" id="ai-1" data-label="Python">
-<div class="num" aria-hidden="true">1</div><div><header><h3>Write Python other people can run</h3><p>You can turn a messy task into a small, tested program.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://cs50.harvard.edu/python/">CS50’s Introduction to Programming with Python</a></li><li><a href="https://missing.csail.mit.edu/">The Missing Semester: shell and Git</a></li><li><a href="https://docs.pytest.org/en/stable/getting-started.html">pytest: get started</a></li></ul></div><div><h4>Build</h4><p>A command-line tool that reads a CSV file, reports summary figures and handles bad input.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="ai-1-0"><span>A friend can install and run it using only your README</span></label>
-<label class="c"><input type="checkbox" id="ai-1-1"><span>At least 10 tests pass, including 3 for bad input</span></label>
-<label class="c"><input type="checkbox" id="ai-1-2"><span>Your Git history shows the work in small steps</span></label>
-<label class="link">Your proof: repository link<input type="url" id="ai-1-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="ai-2" data-label="ML basics">
-<div class="num" aria-hidden="true">2</div><div><header><h3>Judge a model without fooling yourself</h3><p>You can split data properly and say whether a model beats a simple rule.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://developers.google.com/machine-learning/crash-course">Google Machine Learning Crash Course</a></li><li><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn: common pitfalls</a></li></ul></div><div><h4>Build</h4><p>A text classifier compared with always guessing the most common label.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="ai-2-0"><span>The test set was used once, at the end</span></label>
-<label class="c"><input type="checkbox" id="ai-2-1"><span>You report the simple rule’s score beside the model’s</span></label>
-<label class="c"><input type="checkbox" id="ai-2-2"><span>You read 20 mistakes and grouped them by cause</span></label>
-<label class="link">Your proof: notebook with an error table<input type="url" id="ai-2-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="ai-3" data-label="LLMs">
-<div class="num" aria-hidden="true">3</div><div><header><h3>Understand what a language model does</h3><p>You can explain tokens, attention and sampling, and run an open model yourself.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://karpathy.ai/zero-to-hero.html">Neural Networks: Zero to Hero</a></li><li><a href="https://huggingface.co/learn/llm-course/chapter1/1">Hugging Face LLM course</a></li></ul></div><div><h4>Build</h4><p>A tiny character-level model trained from scratch, then the same prompt set run on an open model.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="ai-3-0"><span>You can explain attention in five sentences without notes</span></label>
-<label class="c"><input type="checkbox" id="ai-3-1"><span>You show how temperature changes 10 saved outputs</span></label>
-<label class="c"><input type="checkbox" id="ai-3-2"><span>You recorded the model name and version for every run</span></label>
-<label class="link">Your proof: write-up with saved outputs<input type="url" id="ai-3-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="ai-4" data-label="Search">
-<div class="num" aria-hidden="true">4</div><div><header><h3>Build search before adding a chatbot</h3><p>You can retrieve the right passage and prove it with a ranking metric.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://www.sbert.net/">Sentence Transformers documentation</a></li><li><a href="https://github.com/beir-cellar/beir">BEIR retrieval benchmark</a></li></ul></div><div><h4>Build</h4><p>Keyword, vector and combined search over a document set you care about.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="ai-4-0"><span>At least 50 questions have a known correct passage</span></label>
-<label class="c"><input type="checkbox" id="ai-4-1"><span>All three methods are scored on the same questions</span></label>
-<label class="c"><input type="checkbox" id="ai-4-2"><span>You say which method won and by how much</span></label>
-<label class="link">Your proof: results table and question set<input type="url" id="ai-4-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="ai-5" data-label="Evaluation">
-<div class="num" aria-hidden="true">5</div><div><header><h3>Make answers cite their sources</h3><p>Your system answers from evidence and says so when the evidence is missing.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://docs.ragas.io/en/stable/">Ragas documentation</a></li><li><a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM applications</a></li></ul></div><div><h4>Build</h4><p>A cited question-answering system on top of month 4’s search.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="ai-5-0"><span>Every citation is checked automatically against the source</span></label>
-<label class="c"><input type="checkbox" id="ai-5-1"><span>You tested at least 20 questions it should refuse</span></label>
-<label class="c"><input type="checkbox" id="ai-5-2"><span>You tried prompt injection and wrote down what happened</span></label>
-<label class="link">Your proof: evaluation report<input type="url" id="ai-5-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="ai-6" data-label="Release">
-<div class="num" aria-hidden="true">6</div><div><header><h3>Ship it and write down its limits</h3><p>Someone else can use your system, and you can explain every choice in it.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://fastapi.tiangolo.com/tutorial/">FastAPI tutorial</a></li><li><a href="https://docs.docker.com/get-started/">Docker: get started</a></li><li><a href="https://docs.github.com/en/actions/get-started/quickstart">GitHub Actions quickstart</a></li></ul></div><div><h4>Build</h4><p>An API in a container, with tests that run on every push and a one-page case study.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="ai-6-0"><span>A stranger can start it with one command</span></label>
-<label class="c"><input type="checkbox" id="ai-6-1"><span>Response time and cost per question are measured</span></label>
-<label class="c"><input type="checkbox" id="ai-6-2"><span>The case study names at least two failures</span></label>
-<label class="link">Your proof: live link and case study<input type="url" id="ai-6-url" placeholder="https://"></label></div></div></div></article>
-</div>
-<div class="save" hidden><button class="act" type="button">Copy my evidence list</button><span role="status"></span></div>
-<p class="small gap">Ticks and links are kept in this browser only. Nobody else can see them.</p></div></div>
-<div class="band wash"><div class="in"><h2>What this looks like in a real project</h2>
-<div class="ex"><div><h3>Legal Research RAG</h3><p class="gap">A search and citation-checking system over 4,940 US federal court opinions, tested on 2,000 queries. The larger score is better.</p><p class="gap">This is months 4 and 5: score the simple method first, then check every citation.</p><p class="gap"><a href="https://github.com/AdebanjiAdelowo/legal-research-rag">See the code and full results</a></p></div>
-<div><h4>Ranking quality, nDCG@10</h4>
-<div class="bar"><span>Keyword search</span><i style="width:88.0%"></i><b>0.176</b></div>
-<div class="bar hi"><span>Keyword and vector</span><i style="width:93.0%"></i><b>0.186</b></div>
-<div class="bar"><span>With reranker added</span><i style="width:80.0%"></i><b>0.160</b></div>
-<h4 class="gap">What didn’t work</h4><p>Adding a small reranking model made results worse. A 1.1B-parameter chat model also invented citations in 31% of answers. The automatic check caught them all.</p></div></div></div></div>
-</section>
-<section class="roadmap" id="ml" aria-labelledby="ml-name">
-<div class="band"><div class="in"><h2 id="ml-name">Machine learning engineer roadmap</h2><p class="gap">Train models on real data, prove they beat a simple method, and keep them running.</p>
-<div class="facts"><div><h3>Start here if</h3><p>You are comfortable with school-level algebra and want to work with data.</p></div><div><h3>You will need</h3><p>A laptop and about 12 hours a week. No graphics card is required.</p></div><div><h3>You finish with</h3><p>A tested prediction service with monitoring and a fair benchmark.</p></div></div>
-<div class="months">
-<article class="month" id="ml-1" data-label="Python, SQL">
-<div class="num" aria-hidden="true">1</div><div><header><h3>Get data out and clean it</h3><p>You can query a database and explain every row you dropped.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://cs50.harvard.edu/python/">CS50’s Introduction to Programming with Python</a></li><li><a href="https://sqlbolt.com/">SQLBolt interactive lessons</a></li><li><a href="https://missing.csail.mit.edu/">The Missing Semester: shell and Git</a></li></ul></div><div><h4>Build</h4><p>A repeatable script that turns a raw public dataset into a clean table.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="ml-1-0"><span>Running it twice gives identical output</span></label>
-<label class="c"><input type="checkbox" id="ml-1-1"><span>You list every cleaning rule and how many rows it changed</span></label>
-<label class="c"><input type="checkbox" id="ml-1-2"><span>Five SQL questions are answered in the repository</span></label>
-<label class="link">Your proof: repository link<input type="url" id="ml-1-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="ml-2" data-label="Statistics">
-<div class="num" aria-hidden="true">2</div><div><header><h3>Learn the models that win on tables</h3><p>You can explain linear models, trees and the trade-off between them.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning</a></li><li><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></li></ul></div><div><h4>Build</h4><p>One dataset modelled with linear regression, regularised regression and boosted trees.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="ml-2-0"><span>You can explain overfitting using your own plots</span></label>
-<label class="c"><input type="checkbox" id="ml-2-1"><span>Each model is compared on the same folds</span></label>
-<label class="c"><input type="checkbox" id="ml-2-2"><span>You report the spread across folds as well as the average</span></label>
-<label class="link">Your proof: notebook with a comparison table<input type="url" id="ml-2-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="ml-3" data-label="Fair tests">
-<div class="num" aria-hidden="true">3</div><div><header><h3>Find the leak in your own work</h3><p>You can design a test that matches how the model will be used.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn: common pitfalls</a></li><li><a href="https://developers.google.com/machine-learning/crash-course">Google Machine Learning Crash Course</a></li></ul></div><div><h4>Build</h4><p>A deliberately leaky pipeline and its corrected version, side by side.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="ml-3-0"><span>You show how much the leak inflated the score</span></label>
-<label class="c"><input type="checkbox" id="ml-3-1"><span>Preprocessing is fitted on training data only</span></label>
-<label class="c"><input type="checkbox" id="ml-3-2"><span>You justify a random, grouped or time-based split</span></label>
-<label class="link">Your proof: short leakage report<input type="url" id="ml-3-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="ml-4" data-label="Forecasting">
-<div class="num" aria-hidden="true">4</div><div><header><h3>Beat a simple forecast</h3><p>You can test over time and tell whether added complexity is worth it.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://otexts.com/fpp3/">Forecasting: Principles and Practice</a></li><li><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></li></ul></div><div><h4>Build</h4><p>A forecast of a public time series, compared with repeating the last value or season.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="ml-4-0"><span>Every test period comes after its training period</span></label>
-<label class="c"><input type="checkbox" id="ml-4-1"><span>At least two simple forecasts are included</span></label>
-<label class="c"><input type="checkbox" id="ml-4-2"><span>You report where your best model loses</span></label>
-<label class="link">Your proof: benchmark report<input type="url" id="ml-4-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="ml-5" data-label="Service">
-<div class="num" aria-hidden="true">5</div><div><header><h3>Put a model behind an API</h3><p>Other software can call your model and get a clear answer or a clear error.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://fastapi.tiangolo.com/tutorial/">FastAPI tutorial</a></li><li><a href="https://docs.docker.com/get-started/">Docker: get started</a></li><li><a href="https://docs.github.com/en/actions/get-started/quickstart">GitHub Actions quickstart</a></li></ul></div><div><h4>Build</h4><p>A prediction API in a container, with logging and automated tests.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="ml-5-0"><span>Bad input returns a helpful error, with a test to prove it</span></label>
-<label class="c"><input type="checkbox" id="ml-5-1"><span>Tests run on every push</span></label>
-<label class="c"><input type="checkbox" id="ml-5-2"><span>Each prediction is logged with its model version</span></label>
-<label class="link">Your proof: repository with passing checks<input type="url" id="ml-5-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="ml-6" data-label="Monitoring">
-<div class="num" aria-hidden="true">6</div><div><header><h3>Notice when the model goes wrong</h3><p>You can detect changing data and decide when to roll back.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://madewithml.com/">Made With ML</a></li><li><a href="https://docs.github.com/en/actions/get-started/quickstart">GitHub Actions quickstart</a></li></ul></div><div><h4>Build</h4><p>A daily check on month 5’s service, tested with data you broke on purpose.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="ml-6-0"><span>Your alert catches the fault you planted</span></label>
-<label class="c"><input type="checkbox" id="ml-6-1"><span>You measured false alarms on normal data</span></label>
-<label class="c"><input type="checkbox" id="ml-6-2"><span>A one-page guide says what to do when it fires</span></label>
-<label class="link">Your proof: dashboard and case study<input type="url" id="ml-6-url" placeholder="https://"></label></div></div></div></article>
-</div>
-<div class="save" hidden><button class="act" type="button">Copy my evidence list</button><span role="status"></span></div>
-<p class="small gap">Ticks and links are kept in this browser only. Nobody else can see them.</p></div></div>
-<div class="band wash"><div class="in"><h2>What this looks like in a real project</h2>
-<div class="ex"><div><h3>GridCast electricity forecasting</h3><p class="gap">Hourly demand forecasts for the Texas grid, tested from July 2024 to June 2026. This chart shows the average error one hour ahead, so shorter is better.</p><p class="gap">This is month 4: compare with a simple forecast, and report where your model stops helping.</p><p class="gap"><a href="https://github.com/AdebanjiAdelowo/electricity-demand-forecasting">See the code and full results</a></p></div>
-<div><h4>Mean absolute error, one hour ahead</h4>
-<div class="bar"><span>Repeat last value</span><i style="width:99.5%"></i><b>1,552 MW</b></div>
-<div class="bar"><span>LightGBM</span><i style="width:21.1%"></i><b>330 MW</b></div>
-<div class="bar hi"><span>Ridge regression</span><i style="width:20.1%"></i><b>313 MW</b></div>
-<h4 class="gap">What didn’t work</h4><p>The advantage shrinks with distance. At 24 hours, Ridge beat the simple forecast by only about 9%. In a separate matched test, two neural networks did worse than both Ridge and LightGBM one hour ahead.</p></div></div></div></div>
-</section>
-<section class="roadmap" id="sci" aria-labelledby="sci-name">
-<div class="band"><div class="in"><h2 id="sci-name">Scientific machine learning roadmap</h2><p class="gap">Solve physical problems numerically, then find out when a neural network actually helps.</p>
-<div class="facts"><div><h3>Start here if</h3><p>You know calculus and have met differential equations.</p></div><div><h3>You will need</h3><p>A laptop and about 12 hours a week. Month 5 is easier with a free cloud GPU.</p></div><div><h3>You finish with</h3><p>A verified solver and a fair comparison with a learned model.</p></div></div>
-<div class="months">
-<article class="month" id="sci-1" data-label="Foundations">
-<div class="num" aria-hidden="true">1</div><div><header><h3>Connect linear algebra to code</h3><p>You can solve a linear system and explain the size of the error.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">MIT 18.06 Linear Algebra</a></li><li><a href="https://missing.csail.mit.edu/">The Missing Semester: shell and Git</a></li><li><a href="https://docs.pytest.org/en/stable/getting-started.html">pytest: get started</a></li></ul></div><div><h4>Build</h4><p>Your own solvers for small linear systems, checked against NumPy.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="sci-1-0"><span>Error is plotted against problem size</span></label>
-<label class="c"><input type="checkbox" id="sci-1-1"><span>You show one badly conditioned case and explain it</span></label>
-<label class="c"><input type="checkbox" id="sci-1-2"><span>Tests compare your answers with NumPy’s</span></label>
-<label class="link">Your proof: repository link<input type="url" id="sci-1-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="sci-2" data-label="Differences">
-<div class="num" aria-hidden="true">2</div><div><header><h3>Solve your first flow equations</h3><p>You can discretise an equation and keep the simulation stable.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://github.com/barbagroup/CFDPython">CFD Python: 12 steps to Navier–Stokes</a></li></ul></div><div><h4>Build</h4><p>Solvers for one-dimensional convection, diffusion and Burgers’ equation.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="sci-2-0"><span>Error falls at the expected rate as the grid is refined</span></label>
-<label class="c"><input type="checkbox" id="sci-2-1"><span>You show the time step at which it becomes unstable</span></label>
-<label class="c"><input type="checkbox" id="sci-2-2"><span>One result is checked against an exact solution</span></label>
-<label class="link">Your proof: convergence plots<input type="url" id="sci-2-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="sci-3" data-label="Elements">
-<div class="num" aria-hidden="true">3</div><div><header><h3>Verify a finite-element solver</h3><p>You can test a solver on a problem whose answer you chose.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://jsdokken.com/dolfinx-tutorial/">The FEniCSx tutorial</a></li></ul></div><div><h4>Build</h4><p>A Poisson solver, then one flow problem with published reference values.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="sci-3-0"><span>A manufactured solution gives the expected error rate</span></label>
-<label class="c"><input type="checkbox" id="sci-3-1"><span>At least three mesh sizes are compared</span></label>
-<label class="c"><input type="checkbox" id="sci-3-2"><span>You compare one quantity with a published value</span></label>
-<label class="link">Your proof: verification report<input type="url" id="sci-3-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="sci-4" data-label="Networks">
-<div class="num" aria-hidden="true">4</div><div><header><h3>Train networks you can explain</h3><p>You can write a training loop and diagnose a failed run.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://docs.pytorch.org/tutorials/beginner/basics/intro.html">PyTorch: learn the basics</a></li><li><a href="https://www.deeplearningbook.org/">Deep Learning, the textbook</a></li></ul></div><div><h4>Build</h4><p>A network that learns the solutions produced by month 2’s solver.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="sci-4-0"><span>Every run records its seed and settings</span></label>
-<label class="c"><input type="checkbox" id="sci-4-1"><span>Results cover at least three seeds</span></label>
-<label class="c"><input type="checkbox" id="sci-4-2"><span>You test on parameters outside the training range</span></label>
-<label class="link">Your proof: training report<input type="url" id="sci-4-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="sci-5" data-label="Physics ML">
-<div class="num" aria-hidden="true">5</div><div><header><h3>Reproduce a physics-informed result</h3><p>You can read a methods paper and rebuild one result from it.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://arxiv.org/abs/1711.10561">Physics-informed deep learning paper</a></li><li><a href="https://arxiv.org/abs/2010.08895">Fourier neural operator paper</a></li></ul></div><div><h4>Build</h4><p>A physics-informed network or neural operator for Burgers’ equation.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="sci-5-0"><span>Your reference solution was verified first</span></label>
-<label class="c"><input type="checkbox" id="sci-5-1"><span>You list each difference from the paper</span></label>
-<label class="c"><input type="checkbox" id="sci-5-2"><span>You include at least one setting that fails</span></label>
-<label class="link">Your proof: reproduction notes<input type="url" id="sci-5-url" placeholder="https://"></label></div></div></div></article>
-<article class="month" id="sci-6" data-label="Comparison">
-<div class="num" aria-hidden="true">6</div><div><header><h3>Run a fair comparison</h3><p>You can say when a learned model is worth using, and when it is not.</p></header>
-<div class="cols"><div><h4>Learn</h4><ul><li><a href="https://arxiv.org/abs/2407.07218">Weak baselines in ML for fluid PDEs</a></li><li><a href="https://docs.github.com/en/actions/get-started/quickstart">GitHub Actions quickstart</a></li></ul></div><div><h4>Build</h4><p>Your month 5 model against a strong classical method at matched accuracy.</p></div>
-<div class="gate"><h4>Move on when all three are true</h4>
-<label class="c"><input type="checkbox" id="sci-6-0"><span>Training time is included in the cost</span></label>
-<label class="c"><input type="checkbox" id="sci-6-1"><span>The classical method is tuned too</span></label>
-<label class="c"><input type="checkbox" id="sci-6-2"><span>Your conclusion states where it stops applying</span></label>
-<label class="link">Your proof: case study and public code<input type="url" id="sci-6-url" placeholder="https://"></label></div></div></div></article>
-</div>
-<div class="save" hidden><button class="act" type="button">Copy my evidence list</button><span role="status"></span></div>
-<p class="small gap">Ticks and links are kept in this browser only. Nobody else can see them.</p></div></div>
-<div class="band wash"><div class="in"><h2>What this looks like in a real project</h2>
-<div class="ex"><div><h3>Neural and classical models for Burgers’ equation</h3><p class="gap">A fast classical model (POD) compared with a Fourier neural operator on 40 test cases. The chart shows relative error, so shorter is better.</p><p class="gap">This is month 6: give the classical method a fair chance and state the limits.</p><p class="gap"><a href="https://github.com/AdebanjiAdelowo/neural-surrogate-burgers">See the code and full results</a></p></div>
-<div><h4>Relative L² error, neural result over five seeds</h4>
-<div class="bar"><span>Fourier neural operator</span><i style="width:94.7%"></i><b>0.90%</b></div>
-<div class="bar hi"><span>Classical POD model</span><i style="width:16.0%"></i><b>0.152%</b></div>
-<h4 class="gap">What didn’t work</h4><p>The neural models were fast on familiar cases but got worse outside the training range. The conclusion covers only this family of problems and the hardware tested.</p></div></div></div></div>
-</section>
-<section class="band"><div class="in"><h2>AI job ads ask for Python first, and few are for beginners</h2>
-<div class="ex gap"><div><p>An analysis of 3,449 AI engineer postings on one job board in May 2026 found Python and large language models in roughly two thirds of them or more. Only 6% were entry-level.</p>
-<p class="gap">That is why the roadmaps spend their time on proof. A finished course tells an employer little. A tested project with a measured result gives them something to check.</p></div>
-<div><div><div class="bar"><span>Python</span><i style="width:94.7%"></i><b>71%</b></div>
-<div class="bar"><span>Language models</span><i style="width:88.0%"></i><b>66%</b></div>
-<div class="bar"><span>Retrieval (RAG)</span><i style="width:53.3%"></i><b>40%</b></div>
-<div class="bar"><span>Machine learning</span><i style="width:50.7%"></i><b>38%</b></div>
-<div class="bar"><span>AWS</span><i style="width:49.3%"></i><b>37%</b></div>
-<div class="bar"><span>CI/CD</span><i style="width:32.0%"></i><b>24%</b></div>
-<div class="bar hi"><span>Entry-level roles</span><i style="width:8.0%"></i><b>6%</b></div>
-</div><p class="small gap">Share of postings. Source: <a href="https://dev.to/gnana_6392e836fd500a957dc/ai-engineer-skills-companies-want-in-2026-3449-posting-analysis-5f9l">InterviewStack.io analysis</a>. It covers a single board, so read it as indicative.</p></div></div>
-</div></section>
-
-<section class="band land"><div class="in two">
-<div><h2>What these roadmaps can’t promise</h2>
-<p class="gap">Finishing one does not guarantee a job. Six months is a plan based on about 12 hours a week, and your pace may differ.</p>
-<p class="gap">These are new. No learner has completed one yet, so there are no success stories here. Results will be added when there are real ones, including from people who stopped.</p></div>
-<div class="figs">
-<div><div class="num">19.3% to 14.1%</div><p>Fall in the share of software developer postings asking for two years of experience or less, early 2022 to early 2026. <a href="https://fortune.com/2026/12/08/young-workers-ai-entry-level-software-jobs-bar-going-up-burning-glass-girls-who-code/">Burning Glass Institute and Girls Who Code, reported by Fortune</a></p></div>
-<div><div class="num">19% below</div><p>Employment of workers aged 22 to 25 in AI-exposed occupations, compared with where it would be had it kept pace with less-exposed peers. <a href="https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/">Stanford Digital Economy Lab, August 2026</a></p></div>
-</div></div></section>
-
-<section class="band"><div class="in two">
-<div><h2>Who wrote these</h2>
-<p class="gap">I’m Adebanji Adelowo, an applied mathematician and machine learning engineer. I hold an M.Sc. in Mathematical Engineering from the University of L’Aquila and a B.Sc. in Mathematics from Obafemi Awolowo University.</p>
-<p class="gap">The example projects are mine. The code is public, and I list what failed next to what worked.</p></div>
-<div><h2>How the steps were chosen</h2>
-<p class="gap">Every resource can be read or watched for free, and every link was opened on 13 December 2026. The order and the monthly checks are my judgement, informed by building the example projects. They have not been tested in a study.</p></div>
-</div></section>
-
+<main id="main">
+  <article class="page">
+    <h1 class="page-title">The roadmaps have moved</h1>
+    <p>They now have their own website. <a href="https://proof-first-roadmaps.vercel.app/">Go to Proof-First Roadmaps</a>.</p>
+  </article>
 </main>
-<footer class="band wash"><div class="in"><a href="./index.html">Portfolio</a><a href="https://github.com/AdebanjiAdelowo">GitHub</a><a href="./contact.html">Contact and corrections</a></div></footer>
 </body>
 </html>
