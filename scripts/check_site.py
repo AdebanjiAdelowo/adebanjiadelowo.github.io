@@ -17,6 +17,7 @@ class Page(HTMLParser):
         self.headings=[]
         self.main=0
         self.canonical=[]
+        self.moved=False
         self.metadata={}
         self.stack=[]
         self.errors=[]
@@ -32,7 +33,8 @@ class Page(HTMLParser):
         if tag in ['h1','h2','h3','h4','h5','h6']:self.headings.append(int(tag[1]))
         if tag=='main':self.main+=1
         if tag=='link' and attrs.get('rel')=='canonical':self.canonical.append(attrs.get('href'))
-        if tag=='meta':self.metadata[attrs.get('name',attrs.get('property'))]=attrs.get('content')
+        if tag=='meta' and attrs.get('http-equiv')=='refresh':self.moved=True
+        elif tag=='meta':self.metadata[attrs.get('name',attrs.get('property'))]=attrs.get('content')
         if tag not in {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}:
             self.stack.append(tag)
 
@@ -72,7 +74,7 @@ def check():
         errors.extend(f'{path.relative_to(ROOT)}: {issue}' for issue in issues)
     sitemap=ET.parse(ROOT/'sitemap.xml')
     urls=[n.text for n in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-    canonicals=[p.canonical[0] for p in pages.values() if p.canonical]
+    canonicals=[p.canonical[0] for p in pages.values() if p.canonical and not p.moved]
     if len(set(canonicals))!=len(canonicals):errors.append('Duplicate canonical URLs')
     if set(urls)!=set(canonicals):errors.append('Sitemap does not match public pages')
     if errors:raise SystemExit('\n'.join(errors))

@@ -274,3 +274,19 @@ button { font: inherit; }
 .page-content .hero-statement { font-size: clamp(1.35rem, 2.4vw, 1.7rem); line-height: 1.35; font-weight: 700; letter-spacing: -.02em; margin-bottom: 16px; }
 .home-stats .stat-value { font-family: var(--sans); font-size: 1.7rem; font-weight: 750; line-height: 1.2; }
 @media (max-width: 767px) { .home-stats { gap: 14px; padding: 16px 0; } .home-stats .stat { flex: 1 1 90px; } .home-stats .stat-value { font-size: 1.4rem; } }
+
+/* Home page flagship project: one figure beside its three key findings. */
+.flagship { margin: 34px 0 0; padding: 28px; border: 1px solid var(--border); border-top: 4px solid var(--link); border-radius: 8px; background: var(--soft); }
+.page-content .flagship h2 { margin: 0 0 14px; font-size: 1.5rem; }
+.flagship .eyebrow { margin-bottom: 8px; color: var(--link); }
+.flagship-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; margin: 22px 0; }
+.flagship figure { margin: 0; }
+.flagship figcaption { margin-top: 10px; font-size: .76rem; line-height: 1.5; color: var(--muted); }
+.page-content .flagship-stats { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; }
+.flagship-stats li { margin: 0; }
+.flagship-stats strong { display: block; color: var(--link); font-size: 1.5rem; line-height: 1.25; }
+.flagship-stats span { display: block; margin-top: 4px; font-size: .85rem; line-height: 1.5; }
+.flagship .cta-row { margin-bottom: 0; }
+@media (max-width: 767px) { .flagship { padding: 20px; } .flagship-body { grid-template-columns: 1fr; gap: 20px; } .page-content .flagship h2 { font-size: 1.3rem; } }
+.section-link + .section-link { margin-left: 14px; }
+.audience-card .section-link + .section-link { margin-left: 0; }
