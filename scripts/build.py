@@ -28,12 +28,18 @@ THEMES = [
      'Solvers I built and checked against convergence rates, manufactured solutions and published benchmarks, from turbulence and cylinder flow to the mixing problem of my M.Sc. thesis.',
      ['navier-stokes', 'cylinder-flow', 'mixing']),
 ]
-# The flagship section on the home page shows 'photoacoustic'; these follow it as cards.
-FEATURED = ['navier-stokes', 'pino-darcy']
+# The flagship section on the home page shows 'mixing', the M.Sc. thesis; these follow it as cards.
+FEATURED = ['photoacoustic', 'navier-stokes', 'pino-darcy']
 MOVED = {'research': 'projects'}  # old pages that now forward to another page
 NAV = [('index','Home'),('projects','Research & Projects'),('experience','Experience'),('about','About'),('cv','CV'),('contact','Contact')]
 # Plain-language wording for the home page; the project index and case studies keep the technical text.
 HOME_TEXT = {
+    'photoacoustic': {
+        'purpose': 'Can a trained network sharpen a medical image when there are too few sensors?',
+        'summary': 'On simulated images like the ones it was trained on, the learned method clearly beat the classical one. With 64 sensors, it fell behind on thin shapes it had never seen. A model can look excellent until the images change.',
+        'image': 'images/photoacoustic/home_examples.png',
+        'image_alt': 'True image, classical reconstruction and learned reconstruction of a blob, a disc and a thin curved vessel; the learned result matches the blob but blurs the disc and the vessel, which it was not trained on',
+        'image_caption': 'True image, classical result and one learned method (a diffusion model); only the blob (top) was like its training images'},
     'navier-stokes': {
         'purpose': 'Can a small model replace an expensive flow simulation?',
         'summary': 'It reproduced the flows it was built from almost perfectly, but failed on new ones, with a typical error close to 100%. Fitting known data well was no guarantee of predicting anything new.',
@@ -43,16 +49,14 @@ HOME_TEXT = {
         'summary': 'In this test, yes. After I corrected a mismatch between the original example and its data, adding the governing equation to training cut the average error by 21.6%. A repeat on different hardware gave 21.5%. Both used one benchmark.',
         'image_caption': 'Error for each training run, on two types of hardware'},
 }
-FLAGSHIP = ('<section class="flagship" aria-labelledby="flagship"><p class="eyebrow">Flagship project · Imaging</p>'
-    '<h2 id="flagship">When does an AI-sharpened image stop being true?</h2>'
-    '<p>Photoacoustic imaging builds a picture from sound waves picked up by a ring of sensors. I trained an AI model to recover the picture, then gave it shapes it had never seen.</p>'
-    '<div class="flagship-body"><figure><a class="figure-link" href="./images/photoacoustic/home_examples.png" aria-label="Open figure at full resolution">{image}</a><figcaption>Left to right: true image, standard method, AI model. Only the top shape was like its training images; below, it blurs a disc and a thin vessel.</figcaption></figure>'
-    '<ul class="flagship-stats"><li><strong>20 dB better</strong><span>than the standard method on familiar shapes</span></li><li><strong>5.8 dB worse</strong><span>on thin vessels it had never seen</span></li><li><strong>2 to 7 times</strong><span>how far it underestimated its own error on unfamiliar shapes</span></li></ul></div>'
-    '<p>The picture can look clean and still be wrong, and the model was too sure of itself when it was. I fixed the design and decision rules before testing. All images are simulated; figures are for 14 dB of signal to noise, with 64 sensors for the first two.</p>'
-    '<div class="cta-row"><a class="btn btn-primary" href="./projects/photoacoustic.html">Read the case study</a><a class="btn btn-outline" href="https://github.com/AdebanjiAdelowo/photoacoustic-reconstruction">View code ↗</a></div></section>')
+FLAGSHIP = ('<section class="flagship" aria-labelledby="flagship"><p class="eyebrow">Flagship project · M.Sc. thesis</p>'
+    '<h2 id="flagship">What is the fastest way to stir a fluid?</h2>'
+    '<p>Stirring spreads dye through water, or heat through air. With a limit on how strongly you can stir, the shape of the flow matters. My master’s thesis at the University of L’Aquila studied how fast mixing can be, and simulated a strategy that picks the best stirring motion at every instant.</p>'
+    '<div class="flagship-body"><figure><a class="figure-link" href="./images/thesis/home_frames.png" aria-label="Open figure at full resolution">{image}</a><figcaption>Four patches of dye (red and blue) stretched into thin threads; t is time in the simulation.</figcaption></figure>'
+    '<ul class="flagship-stats"><li><strong>8 pattern sizes</strong><span>simulated and compared with a proven limit on how fast any flow can mix</span></li><li><strong>5 grid sizes</strong><span>in a later check: over matching time windows, the fitted result barely changed</span></li><li><strong>No single rate</strong><span>mixing speed depended on the starting pattern and changed over time</span></li></ul></div>'
+    '<p>The theory sets a speed limit; it does not promise that this strategy reaches it. I wrote the Python solver as a port of Gautam Iyer’s MATLAB code, then added tests and the finer-grid study after the thesis.</p>'
+    '<div class="cta-row"><a class="btn btn-primary" href="./projects/mixing.html">Read the case study</a><a class="btn btn-outline" href="https://github.com/AdebanjiAdelowo/Master-Thesis">View code and thesis ↗</a></div></section>')
 HOME_WORK = [
-    ('Industry · Aviation', 'Flight monitoring at Intuos', './experience.html', 'What was the aircraft doing at each moment of the flight?',
-     'I built models that recognise flight phases from telemetry, with an F1 score of 0.98 on the evaluation set, and a monitoring dashboard used by more than 200 people.', 'Read about my experience →'),
     ('Applied AI · Document search', 'Multimodal Visual RAG', 'https://github.com/AdebanjiAdelowo/multimodal-visual-rag', 'Can AI find the right page in a textbook full of charts and tables?',
      'Across 1,360 pages, a small image-based search model did not beat searching the text. A larger one did, scoring 0.739 on a standard ranking measure (nDCG@10), against 0.689 for the best text-only search.', 'View code and results ↗'),
 ]
@@ -122,15 +126,14 @@ def home():
     themes=''.join(f'<div><h3><a href="./projects.html#{tid}">{escape(title)}</a></h3><p>{escape(intro)} ({len(slugs)} projects)</p></div>' for tid,_,title,intro,slugs in THEMES)
     return ('<p class="hero-role">Applied Mathematician &amp; Machine Learning Engineer</p>'
         '<p class="hero-statement">I find out when machine-learning models can be trusted in engineering and science.</p>'
-        '<p class="lede">I build models, then test them where they are most likely to fail. In industry, I work with aircraft flight data. In my own research, I study imaging, fluid flow and physics-based AI.</p>'
-        f'<div class="stat-row home-stats"><div class="stat"><span class="stat-value">0.98</span><span class="stat-label">F1 score for recognising flight phases at Intuos</span></div><div class="stat"><span class="stat-value">200+</span><span class="stat-label">people using a monitoring dashboard I built</span></div><div class="stat"><span class="stat-value">{total}</span><span class="stat-label">research case studies, including what did not work</span></div></div>'
+        '<p class="lede">I build models, then test them where they are most likely to fail. My background is in applied mathematics, and my research covers fluid flow, imaging and physics-based AI.</p>'
         '<div class="cta-row hero-actions"><a href="#flagship" class="btn btn-primary">See my work</a><a href="./cv.html" class="btn btn-outline">View CVs</a><a href="./contact.html" class="btn btn-outline">Contact me</a></div>'
         '<p class="availability">I am interested in research, PhD and engineering roles where I can put my mathematics and software experience to work.</p>'
-        +FLAGSHIP.replace('{image}',image('images/photoacoustic/home_examples.png','True image, standard reconstruction and AI reconstruction of a blob, a disc and a thin curved vessel; the AI result matches the blob but blurs the disc and the vessel, which it was not trained on'))+
-        f'<section class="home-section" aria-labelledby="selected-work"><div class="section-heading"><h2 id="selected-work">More selected work</h2><a href="./projects.html">All {total} case studies by theme →</a></div><div class="project-grid">'+work+selected+'</div></section>'
+        +FLAGSHIP.replace('{image}',image('images/thesis/home_frames.png','Six simulation frames from t = 0 to t = 1.3 in which four square patches of red and blue dye are stretched into thin curved threads'))+
+        f'<section class="home-section" aria-labelledby="selected-work"><div class="section-heading"><h2 id="selected-work">More selected work</h2><a href="./projects.html">All {total} case studies by theme →</a></div><div class="project-grid">'+selected+work+'</div></section>'
         '<section class="home-section audience-paths" aria-labelledby="explore-by-goal"><h2 id="explore-by-goal">Find what you need</h2><div class="audience-grid">'
         '<article class="audience-card"><h3>Researchers &amp; PhD supervisors</h3><p>Numerical PDEs, inverse problems and scientific machine learning. Each case study gives the question, how I checked the result and where the conclusion stops holding.</p><a class="section-link" href="./projects.html">Research &amp; projects →</a> <a class="section-link" href="./research-outputs.html">Research outputs →</a> <a class="section-link" href="./cv.html#academic-cv">Academic CV →</a></article>'
-        '<article class="audience-card"><h3>ML &amp; software engineering teams</h3><p>Models, data pipelines, APIs and dashboards for aviation, vending-machine operations and manufacturing.</p><a class="section-link" href="./experience.html">Professional experience →</a> <a class="section-link" href="./skills.html">Skills →</a> <a class="section-link" href="./cv.html#industry-cv">Industry CV →</a></article>'
+        '<article class="audience-card"><h3>ML &amp; software engineering teams</h3><p>Python, PyTorch, SQL, FastAPI, Docker and AWS, from data pipelines to tested models.</p><a class="section-link" href="./experience.html">Professional experience →</a> <a class="section-link" href="./skills.html">Skills →</a> <a class="section-link" href="./cv.html#industry-cv">Industry CV →</a></article>'
         '</div></section>'
         '<section class="home-section" aria-labelledby="research-themes"><h2 id="research-themes">Research themes</h2><div class="theme-list">'+themes+'</div></section>'
         '<section class="home-section" aria-labelledby="background"><h2 id="background">Background</h2><p>M.Sc. in Mathematical Engineering, University of L’Aquila; B.Sc. in Mathematics, Obafemi Awolowo University.</p><a href="./about.html">More about me →</a></section><section class="contact-panel" aria-labelledby="collaboration"><h2 id="collaboration">Have a question, a role or a research idea?</h2><a class="btn btn-primary" href="./contact.html">Get in touch</a></section>')

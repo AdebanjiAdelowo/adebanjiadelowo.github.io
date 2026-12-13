@@ -270,10 +270,8 @@ button { font: inherit; }
 .audience-card-wide { grid-column: 1 / -1; }
 .audience-card .section-link { display: inline-block; margin: .25rem .7rem .25rem 0; }
 
-/* Home page introduction: a one-line statement followed by three key figures. */
+/* Home page introduction: a one-line statement. */
 .page-content .hero-statement { font-size: clamp(1.35rem, 2.4vw, 1.7rem); line-height: 1.35; font-weight: 700; letter-spacing: -.02em; margin-bottom: 16px; }
-.home-stats .stat-value { font-family: var(--sans); font-size: 1.7rem; font-weight: 750; line-height: 1.2; }
-@media (max-width: 767px) { .home-stats { gap: 14px; padding: 16px 0; } .home-stats .stat { flex: 1 1 90px; } .home-stats .stat-value { font-size: 1.4rem; } }
 
 /* Home page flagship project: one figure beside its three key findings. */
 .flagship { margin: 34px 0 0; padding: 28px; border: 1px solid var(--border); border-top: 4px solid var(--link); border-radius: 8px; background: var(--soft); }
