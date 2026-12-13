@@ -28,7 +28,34 @@ THEMES = [
      'Solvers I built and checked against convergence rates, manufactured solutions and published benchmarks, from turbulence and cylinder flow to the mixing problem of my M.Sc. thesis.',
      ['navier-stokes', 'cylinder-flow', 'mixing']),
 ]
-FEATURED = ['photoacoustic', 'pino-darcy', 'burgers-rom', 'spectral-ct', 'navier-stokes', 'lorenz96']
+FEATURED = ['photoacoustic', 'navier-stokes', 'spectral-ct', 'pino-darcy']
+# Plain-language wording for the home page; the project index and case studies keep the technical text.
+HOME_TEXT = {
+    'photoacoustic': {
+        'purpose': 'Can a trained network sharpen a medical image when there are too few sensors?',
+        'summary': 'On simulated images like the ones it was trained on, the learned method clearly beat the classical one. With 64 sensors, it fell behind on thin shapes it had never seen. A model can look excellent until the images change.',
+        'image': 'images/photoacoustic/home_examples.png',
+        'image_alt': 'True image, classical reconstruction and learned reconstruction of a blob, a disc and a thin curved vessel; the learned result matches the blob but blurs the disc and the vessel, which it was not trained on',
+        'image_caption': 'True image, classical result and one learned method (a diffusion model); only the blob (top) was like its training images'},
+    'navier-stokes': {
+        'purpose': 'Can a small model replace an expensive flow simulation?',
+        'summary': 'It reproduced the flows it was built from almost perfectly, but failed on new ones, with a typical error close to 100%. Fitting known data well was no guarantee of predicting anything new.',
+        'image_caption': 'Full simulation (top) and small model (bottom) on a flow it was built from'},
+    'spectral-ct': {
+        'purpose': 'Can a CT scan tell contrast dye from calcium?',
+        'summary': 'In simulation, estimating both materials directly from the photon counts gave the most accurate maps when the scanner model was exact. When the detector settings were slightly wrong, that advantage reversed.',
+        'image_caption': 'Iodine and calcium maps from four methods at two photon counts'},
+    'pino-darcy': {
+        'purpose': 'Does teaching a neural network the physics make it more accurate?',
+        'summary': 'In this test, yes. After I corrected a mismatch between the original example and its data, adding the governing equation to training cut the average error by 21.6%. A repeat on different hardware gave 21.5%. Both used one benchmark.',
+        'image_caption': 'Error for each training run, on two types of hardware'},
+}
+HOME_WORK = [
+    ('Industry · Aviation', 'Flight monitoring at Intuos', './experience.html', 'What was the aircraft doing at each moment of the flight?',
+     'I built models that recognise flight phases from telemetry, with an F1 score of 0.98 on the evaluation set, and a monitoring dashboard used by more than 200 people.', 'Read about my experience →'),
+    ('Applied AI · Document search', 'Multimodal Visual RAG', 'https://github.com/AdebanjiAdelowo/multimodal-visual-rag', 'Can AI find the right page in a textbook full of charts and tables?',
+     'Across 1,360 pages, a small image-based search model did not beat searching the text. A larger one did, scoring 0.739 against 0.664 on a standard ranking measure (nDCG@10).', 'View code and results ↗'),
+]
 SIZES = json.loads((ROOT/'content/image-sizes.json').read_text())
 TEMPLATE = (ROOT/'templates/base.html').read_text()
 
@@ -79,7 +106,7 @@ def visual_gallery(slugs):
         items.append(f'<a class="gallery-item" href="./projects/{slug}.html">{image(p["image"], p["image_alt"])}<span>{escape(p["title"])}</span></a>')
     return '<div class="visual-gallery">'+''.join(items)+'</div>'
 
-GENAI_PROJECTS = "<section class=\"home-section\" aria-labelledby=\"genai-projects\"><h2 id=\"genai-projects\">Generative AI &amp; LLM Applications</h2><p>I have also been experimenting with retrieval-augmented generation. I check whether the right evidence is retrieved, whether answers are supported by it, and where the systems fail. These are research projects, not production deployments.</p><div class=\"project-grid\"><article class=\"project-card\"><div class=\"card-body\"><p class=\"eyebrow\">Multimodal RAG · Document understanding</p><h3>Multimodal Visual RAG</h3><p class=\"card-purpose\">Can a question-answering system find useful evidence across pages that mix text, charts, tables and images?</p><p>I compared text-based retrieval with visual and hybrid approaches, then checked how well the answers were grounded in the source pages. On the textbook corpus I tested, the text-hybrid baseline was strong; adding visual retrieval did not give a meaningful improvement. The GPU experiments are still pending.</p><p class=\"project-status\">Research evaluation · corpus-specific results</p></div></article><article class=\"project-card\"><div class=\"card-body\"><p class=\"eyebrow\">Legal RAG · Citation verification</p><h3>Legal Research RAG</h3><p class=\"card-purpose\">I wanted to see how reliably a retrieval system could find case law and support its summaries with citations.</p><p>I tested keyword, dense and hybrid retrieval, along with reranking, jurisdiction and date filters, citation checks and abstention. Across 2,000 queries, BM25 scored 0.176 nDCG@10, while normalized-score hybrid retrieval reached 0.186. Checking whether a citation exists worked well; checking whether it truly supports a claim and knowing when to abstain were harder.</p><p class=\"project-status\">Research implementation · not legal advice; no citator</p></div></article></div></section>"
+GENAI_PROJECTS = "<section class=\"home-section\" aria-labelledby=\"genai-projects\"><h2 id=\"genai-projects\">Generative AI &amp; LLM Applications</h2><p>I have also been experimenting with retrieval-augmented generation. I check whether the right evidence is retrieved, whether answers are supported by it, and where the systems fail. These are research projects, not production deployments.</p><div class=\"project-grid\"><article class=\"project-card\"><div class=\"card-body\"><p class=\"eyebrow\">Multimodal RAG · Document understanding</p><h3>Multimodal Visual RAG</h3><p class=\"card-purpose\">Can a question-answering system find useful evidence across pages that mix text, charts, tables and images?</p><p>I compared text-based retrieval with visual and hybrid approaches, then checked how well the answers were grounded in the source pages. On 1,360 textbook pages and 215 questions, the result depended on the visual model: a small one did not beat searching the text, while a larger one, ColQwen2, did (nDCG@10 0.739 against 0.664 for dense text search).</p><p class=\"project-status\">Research evaluation · corpus-specific results</p><a class=\"section-link\" href=\"https://github.com/AdebanjiAdelowo/multimodal-visual-rag\" aria-label=\"View code and results: Multimodal Visual RAG\">View code and results ↗</a></div></article><article class=\"project-card\"><div class=\"card-body\"><p class=\"eyebrow\">Legal RAG · Citation verification</p><h3>Legal Research RAG</h3><p class=\"card-purpose\">I wanted to see how reliably a retrieval system could find case law and support its summaries with citations.</p><p>I tested keyword, dense and hybrid retrieval, along with reranking, jurisdiction and date filters, citation checks and abstention. Across 2,000 queries, BM25 scored 0.176 nDCG@10, while normalized-score hybrid retrieval reached 0.186. Checking whether a citation exists worked well; checking whether it truly supports a claim and knowing when to abstain were harder.</p><p class=\"project-status\">Research implementation · not legal advice; no citator</p><a class=\"section-link\" href=\"https://github.com/AdebanjiAdelowo/legal-research-rag\" aria-label=\"View code and results: Legal Research RAG\">View code and results ↗</a></div></article></div></section>"
 ADDITIONAL_PROJECTS = "<section class=\"home-section\" aria-labelledby=\"additional-projects\"><h2 id=\"additional-projects\">Additional projects</h2><p>Here are a few other projects I have worked on. The linked repositories have more detail about their current state.</p><ul><li><a href=\"https://github.com/AdebanjiAdelowo/darcy-inverse-problem\">Darcy inverse problem</a> — PDE-constrained and Bayesian inversion</li><li>Topology optimisation — finite elements and SIMP</li><li>DSA learning portal — educational software</li><li>FinBERT distillation — 19% smaller model and up to 1.46× faster inference in the reported evaluation</li></ul></section>"
 
 
@@ -87,19 +114,25 @@ def theme_cards(slugs):
     return ''.join(card(CARDS[slug]) for slug in slugs)
 
 def home():
-    selected=theme_cards(FEATURED)
+    work=''.join(f'''<article class="project-card"><div class="card-body"><p class="eyebrow">{escape(kind)}</p>
+    <h3><a href="{href}">{escape(title)}</a></h3>
+    <p class="card-purpose">{escape(purpose)}</p><p>{escape(summary)}</p><a class="section-link" href="{href}" aria-label="{escape(link.rstrip(' →↗'))}: {escape(title)}">{link}</a></div></article>''' for kind,title,href,purpose,summary,link in HOME_WORK)
+    selected=''.join(card({**CARDS[slug],**HOME_TEXT[slug]}) for slug in FEATURED)
     total=len(CARDS)
     themes=''.join(f'<div><h3><a href="./projects.html#{tid}">{escape(title)}</a></h3><p>{escape(intro)} ({len(slugs)} projects)</p></div>' for tid,_,title,intro,slugs in THEMES)
-    return ('<p class="hero-role">Applied Mathematician &amp; Machine Learning Engineer</p><p class="lede">I studied mathematics before moving into machine learning and software engineering, and I work where numerical methods meet real data: verifying solvers, testing learned models and building the software around them. I care about more than whether a model produces a good result—I want to understand why it works, how reliably it performs and where it breaks down.</p><p class="availability">I am interested in research, PhD and engineering roles where I can put my mathematics and software experience to work.</p>'
-        '<div class="cta-row hero-actions"><a href="./projects.html" class="btn btn-primary">Explore research projects</a><a href="./cv.html" class="btn btn-outline">View CVs</a><a href="./contact.html" class="btn btn-outline">Contact me</a></div>'
-        '<section class="home-section audience-paths" aria-labelledby="explore-by-goal"><h2 id="explore-by-goal">Explore by interest</h2><div class="audience-grid">'
-        '<article class="audience-card"><h3>Researchers &amp; PhD supervisors</h3><p>I work on numerical PDEs, inverse problems and scientific machine learning. Each case study states the question, how I checked the result and where the conclusion stops holding.</p><a class="section-link" href="./research.html">Research overview →</a> <a class="section-link" href="./research-outputs.html">Research outputs →</a> <a class="section-link" href="./cv.html#academic-cv">Academic CV →</a></article>'
-        '<article class="audience-card"><h3>ML &amp; software engineering teams</h3><p>At Intuos I built flight-phase classifiers on aircraft telemetry (F1 0.98) and telemetry tools with a monitoring dashboard used by more than 200 people; at N-and Italia I predicted vending-machine delivery failures from more than 5 million transactions. My industry CV has the details.</p><a class="section-link" href="./experience.html">Professional experience →</a> <a class="section-link" href="./cv.html#industry-cv">Industry CV →</a></article>'
-        '<article class="audience-card audience-card-wide"><h3>Curious about the work?</h3><p>Every project starts from a plain question: can a scanner tell iodine from calcium, can a network learn how blood sugar responds to a meal, does a cheaper model still predict the flow? Pick a question that interests you and follow it.</p><a class="section-link" href="./projects.html">Browse projects by theme →</a> <a class="section-link" href="./contact.html">Ask me about it →</a></article>'
+    return ('<p class="hero-role">Applied Mathematician &amp; Machine Learning Engineer</p>'
+        '<p class="hero-statement">I build and test machine-learning models for engineering and science.</p>'
+        '<p class="lede">In industry, I work with aircraft flight data. In my own research, I check where a model can be trusted, where it fails and why.</p>'
+        f'<div class="stat-row home-stats"><div class="stat"><span class="stat-value">0.98</span><span class="stat-label">F1 score for recognising flight phases at Intuos</span></div><div class="stat"><span class="stat-value">200+</span><span class="stat-label">people using a monitoring dashboard I built</span></div><div class="stat"><span class="stat-value">{total}</span><span class="stat-label">research case studies, including what did not work</span></div></div>'
+        '<div class="cta-row hero-actions"><a href="#selected-work" class="btn btn-primary">See my work</a><a href="./cv.html" class="btn btn-outline">View CVs</a><a href="./contact.html" class="btn btn-outline">Contact me</a></div>'
+        '<p class="availability">I am interested in research, PhD and engineering roles where I can put my mathematics and software experience to work.</p>'
+        f'<section class="home-section" aria-labelledby="selected-work"><div class="section-heading"><h2 id="selected-work">Selected work</h2><a href="./projects.html">All {total} case studies by theme →</a></div><div class="project-grid">'+work+selected+'</div></section>'
+        '<section class="home-section audience-paths" aria-labelledby="explore-by-goal"><h2 id="explore-by-goal">Find what you need</h2><div class="audience-grid">'
+        '<article class="audience-card"><h3>Researchers &amp; PhD supervisors</h3><p>Numerical PDEs, inverse problems and scientific machine learning. Each case study gives the question, how I checked the result and where the conclusion stops holding.</p><a class="section-link" href="./research.html">Research overview →</a> <a class="section-link" href="./research-outputs.html">Research outputs →</a> <a class="section-link" href="./cv.html#academic-cv">Academic CV →</a></article>'
+        '<article class="audience-card"><h3>ML &amp; software engineering teams</h3><p>Models, data pipelines, APIs and dashboards for aviation, vending-machine operations and manufacturing.</p><a class="section-link" href="./experience.html">Professional experience →</a> <a class="section-link" href="./skills.html">Skills →</a> <a class="section-link" href="./cv.html#industry-cv">Industry CV →</a></article>'
         '</div></section>'
-        f'<section class="home-section" aria-labelledby="selected-work"><div class="section-heading"><h2 id="selected-work">Selected research</h2><a href="./projects.html">All {total} projects by theme →</a></div><div class="project-grid">'+selected+'</div></section>'
         '<section class="home-section" aria-labelledby="research-themes"><h2 id="research-themes">Research themes</h2><div class="theme-list">'+themes+'</div></section>'
-        '<section class="home-section" aria-labelledby="industry"><h2 id="industry">Professional experience</h2><p>In industry, I have built models, data-processing tools and software for aviation and other operational problems.</p><a href="./experience.html">Professional experience →</a></section><section class="home-section" aria-labelledby="background"><h2 id="background">Background</h2><p>M.Sc. in Mathematical Engineering, University of L’Aquila; B.Sc. in Mathematics, Obafemi Awolowo University.</p><a href="./education.html">Education →</a></section><section class="contact-panel" aria-labelledby="collaboration"><h2 id="collaboration">Research and collaboration</h2><a class="btn btn-primary" href="./contact.html">Get in touch</a></section>')
+        '<section class="home-section" aria-labelledby="background"><h2 id="background">Background</h2><p>M.Sc. in Mathematical Engineering, University of L’Aquila; B.Sc. in Mathematics, Obafemi Awolowo University.</p><a href="./education.html">Education →</a></section><section class="contact-panel" aria-labelledby="collaboration"><h2 id="collaboration">Have a question, a role or a research idea?</h2><a class="btn btn-primary" href="./contact.html">Get in touch</a></section>')
 
 def project_index():
     listed=[slug for *_,slugs in THEMES for slug in slugs]
@@ -146,7 +179,7 @@ def case_study(p):
     return prefix+detail+f'<p class="back-link"><a href="./projects.html#{p["slug"]}">← Back to project index</a></p>'
 
 PAGES={
- 'index':('Adebanji Adelowo','Machine learning engineer and applied mathematician building data systems, ML applications, and scientific computing software.'),
+ 'index':('Adebanji Adelowo','Applied mathematician and machine learning engineer who builds and tests models for engineering and science.'),
  'cv':('CV','Download my industry CV for machine learning, data science, and engineering roles.'),
  'projects':('Projects','Numerical simulation, inverse problems, scientific ML, and engineering case studies with evaluation settings and limitations.'),
  'physicsnemo-pino-darcy':('PINO Darcy','PhysicsNeMo PINO Darcy study: experimental scope, results, figures and next steps.'),
@@ -181,7 +214,7 @@ def render(filename,heading,description,content,active='',home_page=False):
     before_title=f'<a class="breadcrumb" href="{root}projects.html">← Projects</a>' if nested else ''
     if home_page:
         before_title='<img class="home-avatar" src="./images/profile/adebanji_avatar.webp" alt="Cartoon avatar with glasses" width="320" height="320" decoding="async">'
-        aliases={'selected-work':['research-projects-h'], 'research-themes':['areas-h','interests-h'], 'industry':['applied-projects-h'], 'background':['about-h','profile-h'], 'collaboration':['contact-h']}
+        aliases={'selected-work':['research-projects-h'], 'research-themes':['areas-h','interests-h'], 'background':['industry','applied-projects-h','about-h','profile-h'], 'collaboration':['contact-h']}
         for target,old_ids in aliases.items():
             marker=''.join(f'<span id="{old}" class="anchor-alias"></span>' for old in old_ids)
             content=re.sub(r'(<section[^>]+aria-labelledby="'+target+r'">)',lambda m: marker+m.group(1),content)

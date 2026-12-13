@@ -54,7 +54,7 @@ COMPAT_COPIES = {
 # Repositories known to be private: links into them fail for visitors. If one is
 # made public, remove it here before linking to it again.
 PRIVATE_REPOS = [f'AdebanjiAdelowo/{name}' for name in (
-    'selected-projects-scientific-audit', 'multimodal-visual-rag', 'legal-research-rag',
+    'selected-projects-scientific-audit',
     'fem-topology-optimization', 'course-learning-portal', 'ai-projects-portfolio')]
 
 
