@@ -72,15 +72,15 @@
     "title": "Optimal mixing of passive scalars",
     "category": "M.Sc. thesis · Applied mathematics",
     "group": "numerical",
-    "contribution": "In my 2021 M.Sc. thesis (University of L’Aquila) I studied the Iyer–Kiselev–Xu lower bounds on the mix norm and the Lin–Thiffeault–Doering optimal-stirring framework under energy and enstrophy constraints, and simulated optimal stirring with a pseudo-spectral solver.",
-    "result": "Under optimal stirring, the H⁻¹ mix norm decays at a steady exponential rate over the resolved interval while the conserved Lᵖ norms stay fixed; I compared the fitted mixing rates with the Iyer–Kiselev–Xu scaling, which is a lower bound rather than a rate the strategy must attain.",
-    "image": "images/thesis/thesis_02.png",
+    "contribution": "For my 2021 master’s thesis at the University of L’Aquila, I studied the mathematical limits on how fast a fluid can mix, then simulated a strategy that picks the best stirring motion at every instant. In 2026 I tested those simulations again on much finer grids.",
+    "result": "Smaller patterns mixed faster, but no single mixing rate described them all: the rate changed over time and with the starting pattern. The theory sets a speed limit on mixing, and these simulations do not show that the strategy reaches it.",
+    "image": "images/thesis/home_frames.png",
     "code": "https://github.com/AdebanjiAdelowo/Master-Thesis",
-    "purpose": "How fast can an incompressible flow mix a passive scalar when the energy or enstrophy of the flow is limited?",
-    "status": "2021 M.Sc. thesis · University of L’Aquila",
-    "image_alt": "Plot of log H-1 mix norm decaying linearly over time, alongside conserved L2, L4 and L8 norms",
-    "image_caption": "Mix-norm decay alongside conserved Lᵖ norms",
-    "summary": "My thesis combined theoretical lower bounds on mixing with simulations of optimal stirring, comparing the mixing rate a stirring strategy achieves with what the bounds allow."
+    "purpose": "How fast can a fluid mix something when the stirring strength is limited?",
+    "status": "2021 M.Sc. thesis · University of L’Aquila · finer-grid study added in 2026",
+    "image_alt": "Six simulation frames in which four patches of red and blue dye are stretched into thin curved threads",
+    "image_caption": "Dye stretched into threads by the stirring strategy",
+    "summary": "My thesis combined a proven limit on mixing speed with simulations of a step-by-step optimal stirring strategy. A later finer-grid study showed that the mixing rate depends on time and on the starting pattern."
   },
   {
     "slug": "cylinder-flow",
