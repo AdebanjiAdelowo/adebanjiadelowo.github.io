@@ -126,8 +126,8 @@ def home():
     total=len(CARDS)
     themes=''.join(f'<div><h3><a href="./projects.html#{tid}">{escape(title)}</a></h3><p>{escape(intro)} ({len(slugs)} projects)</p></div>' for tid,_,title,intro,slugs in THEMES)
     return ('<p class="hero-role">Applied Mathematician &amp; Machine Learning Engineer</p>'
-        '<p class="hero-statement">I find out when machine-learning models can be trusted in engineering and science.</p>'
-        '<p class="lede">I build models, then test them where they are most likely to fail. My background is in applied mathematics, and my research covers fluid flow, imaging and physics-based AI.</p>'
+        '<p class="hero-statement">I develop mathematical and machine-learning methods to model complex physical systems.</p>'
+        '<p class="lede">I build computational models and test their accuracy, reliability and efficiency under challenging conditions. My background is in applied mathematics, and my research spans numerical PDEs, fluid dynamics, reduced-order modelling, scientific machine learning and physics-based AI.</p>'
         '<div class="cta-row hero-actions"><a href="#flagship" class="btn btn-primary">See my work</a><a href="./cv.html" class="btn btn-outline">View CVs</a><a href="./contact.html" class="btn btn-outline">Contact me</a></div>'
         '<p class="availability">I am interested in research, PhD and engineering roles where I can put my mathematics and software experience to work.</p>'
         +FLAGSHIP.replace('{image}',image('images/thesis/home_frames.png','Six simulation frames from t = 0 to t = 1.3 in which four square patches of red and blue dye are stretched into thin curved threads'))+
@@ -184,7 +184,7 @@ def case_study(p):
     return prefix+detail+f'<p class="back-link"><a href="./projects.html#{p["slug"]}">← Back to project index</a></p>'
 
 PAGES={
- 'index':('Adebanji Adelowo','Applied mathematician and machine learning engineer who finds out when models can be trusted in engineering and science.'),
+ 'index':('Adebanji Adelowo','Applied mathematician and machine learning engineer developing mathematical and machine-learning methods to model complex physical systems.'),
  'cv':('CV','Download my industry CV for machine learning, data science, and engineering roles.'),
  'projects':('Research & Projects','Numerical simulation, inverse problems, scientific ML, and engineering case studies with evaluation settings and limitations.'),
  'physicsnemo-pino-darcy':('PINO Darcy','PhysicsNeMo PINO Darcy study: experimental scope, results, figures and next steps.'),
